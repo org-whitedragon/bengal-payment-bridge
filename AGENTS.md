@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Payment matching runs in the `try_match_payment` SQL function (row locks + single transaction) so replays and double-matches are impossible; server code only calls it and then fires the webhook.
+- Public money paths (checkout server fns, `/api/v1/*` routes) use `supabaseAdmin` loaded inside handlers and authenticate via hashed API keys / device secrets; never return merchant_id or internal ids from them.
+- SMS parsing lives in `src/lib/sms-parser.ts` (pure, unit-tested); raw SMS bodies are never stored — only extracted fields.
+- Test-mode payments only match simulated notifications; live payments only match real device notifications.

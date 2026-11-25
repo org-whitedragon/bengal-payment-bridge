@@ -10,33 +10,250 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as LSlugRouteImport } from './routes/l/$slug'
+import { Route as PayPaymentIdRouteImport } from './routes/pay/$paymentId'
+import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard/index'
+import { Route as AuthenticatedDashboardBrandingRouteImport } from './routes/_authenticated/dashboard/branding'
+import { Route as AuthenticatedDashboardDevelopersRouteImport } from './routes/_authenticated/dashboard/developers'
+import { Route as AuthenticatedDashboardDocsRouteImport } from './routes/_authenticated/dashboard/docs'
+import { Route as AuthenticatedDashboardLedgerRouteImport } from './routes/_authenticated/dashboard/ledger'
+import { Route as AuthenticatedDashboardLinksRouteImport } from './routes/_authenticated/dashboard/links'
+import { Route as AuthenticatedDashboardNumbersRouteImport } from './routes/_authenticated/dashboard/numbers'
+import { Route as AuthenticatedDashboardSimulatorRouteImport } from './routes/_authenticated/dashboard/simulator'
+import { Route as AuthenticatedDashboardTransactionsRouteImport } from './routes/_authenticated/dashboard/transactions'
+import { Route as ApiV1DeviceSyncSmsRouteImport } from './routes/api/v1/device/sync-sms'
+import { Route as ApiV1PaymentsIndexRouteImport } from './routes/api/v1/payments/index'
+import { Route as ApiV1PaymentsIdRouteImport } from './routes/api/v1/payments/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const LSlugRoute = LSlugRouteImport.update({
+  id: '/l/$slug',
+  path: '/l/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PayPaymentIdRoute = PayPaymentIdRouteImport.update({
+  id: '/pay/$paymentId',
+  path: '/pay/$paymentId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardIndexRoute =
+  AuthenticatedDashboardIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardBrandingRoute =
+  AuthenticatedDashboardBrandingRouteImport.update({
+    id: '/branding',
+    path: '/branding',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardDevelopersRoute =
+  AuthenticatedDashboardDevelopersRouteImport.update({
+    id: '/developers',
+    path: '/developers',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardDocsRoute =
+  AuthenticatedDashboardDocsRouteImport.update({
+    id: '/docs',
+    path: '/docs',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardLedgerRoute =
+  AuthenticatedDashboardLedgerRouteImport.update({
+    id: '/ledger',
+    path: '/ledger',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardLinksRoute =
+  AuthenticatedDashboardLinksRouteImport.update({
+    id: '/links',
+    path: '/links',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardNumbersRoute =
+  AuthenticatedDashboardNumbersRouteImport.update({
+    id: '/numbers',
+    path: '/numbers',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardSimulatorRoute =
+  AuthenticatedDashboardSimulatorRouteImport.update({
+    id: '/simulator',
+    path: '/simulator',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardTransactionsRoute =
+  AuthenticatedDashboardTransactionsRouteImport.update({
+    id: '/transactions',
+    path: '/transactions',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const ApiV1DeviceSyncSmsRoute = ApiV1DeviceSyncSmsRouteImport.update({
+  id: '/api/v1/device/sync-sms',
+  path: '/api/v1/device/sync-sms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1PaymentsIndexRoute = ApiV1PaymentsIndexRouteImport.update({
+  id: '/api/v1/payments/',
+  path: '/api/v1/payments/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1PaymentsIdRoute = ApiV1PaymentsIdRouteImport.update({
+  id: '/api/v1/payments/$id',
+  path: '/api/v1/payments/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/l/$slug': typeof LSlugRoute
+  '/pay/$paymentId': typeof PayPaymentIdRoute
+  '/dashboard/branding': typeof AuthenticatedDashboardBrandingRoute
+  '/dashboard/developers': typeof AuthenticatedDashboardDevelopersRoute
+  '/dashboard/docs': typeof AuthenticatedDashboardDocsRoute
+  '/dashboard/ledger': typeof AuthenticatedDashboardLedgerRoute
+  '/dashboard/links': typeof AuthenticatedDashboardLinksRoute
+  '/dashboard/numbers': typeof AuthenticatedDashboardNumbersRoute
+  '/dashboard/simulator': typeof AuthenticatedDashboardSimulatorRoute
+  '/dashboard/transactions': typeof AuthenticatedDashboardTransactionsRoute
+  '/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
+  '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
+  '/api/v1/payments/': typeof ApiV1PaymentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/l/$slug': typeof LSlugRoute
+  '/pay/$paymentId': typeof PayPaymentIdRoute
+  '/dashboard/branding': typeof AuthenticatedDashboardBrandingRoute
+  '/dashboard/developers': typeof AuthenticatedDashboardDevelopersRoute
+  '/dashboard/docs': typeof AuthenticatedDashboardDocsRoute
+  '/dashboard/ledger': typeof AuthenticatedDashboardLedgerRoute
+  '/dashboard/links': typeof AuthenticatedDashboardLinksRoute
+  '/dashboard/numbers': typeof AuthenticatedDashboardNumbersRoute
+  '/dashboard/simulator': typeof AuthenticatedDashboardSimulatorRoute
+  '/dashboard/transactions': typeof AuthenticatedDashboardTransactionsRoute
+  '/dashboard': typeof AuthenticatedDashboardIndexRoute
+  '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
+  '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
+  '/api/v1/payments': typeof ApiV1PaymentsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/l/$slug': typeof LSlugRoute
+  '/pay/$paymentId': typeof PayPaymentIdRoute
+  '/_authenticated/dashboard/branding': typeof AuthenticatedDashboardBrandingRoute
+  '/_authenticated/dashboard/developers': typeof AuthenticatedDashboardDevelopersRoute
+  '/_authenticated/dashboard/docs': typeof AuthenticatedDashboardDocsRoute
+  '/_authenticated/dashboard/ledger': typeof AuthenticatedDashboardLedgerRoute
+  '/_authenticated/dashboard/links': typeof AuthenticatedDashboardLinksRoute
+  '/_authenticated/dashboard/numbers': typeof AuthenticatedDashboardNumbersRoute
+  '/_authenticated/dashboard/simulator': typeof AuthenticatedDashboardSimulatorRoute
+  '/_authenticated/dashboard/transactions': typeof AuthenticatedDashboardTransactionsRoute
+  '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
+  '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
+  '/api/v1/payments/': typeof ApiV1PaymentsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/dashboard'
+    | '/l/$slug'
+    | '/pay/$paymentId'
+    | '/dashboard/branding'
+    | '/dashboard/developers'
+    | '/dashboard/docs'
+    | '/dashboard/ledger'
+    | '/dashboard/links'
+    | '/dashboard/numbers'
+    | '/dashboard/simulator'
+    | '/dashboard/transactions'
+    | '/dashboard/'
+    | '/api/v1/device/sync-sms'
+    | '/api/v1/payments/$id'
+    | '/api/v1/payments/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/l/$slug'
+    | '/pay/$paymentId'
+    | '/dashboard/branding'
+    | '/dashboard/developers'
+    | '/dashboard/docs'
+    | '/dashboard/ledger'
+    | '/dashboard/links'
+    | '/dashboard/numbers'
+    | '/dashboard/simulator'
+    | '/dashboard/transactions'
+    | '/dashboard'
+    | '/api/v1/device/sync-sms'
+    | '/api/v1/payments/$id'
+    | '/api/v1/payments'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/dashboard'
+    | '/l/$slug'
+    | '/pay/$paymentId'
+    | '/_authenticated/dashboard/branding'
+    | '/_authenticated/dashboard/developers'
+    | '/_authenticated/dashboard/docs'
+    | '/_authenticated/dashboard/ledger'
+    | '/_authenticated/dashboard/links'
+    | '/_authenticated/dashboard/numbers'
+    | '/_authenticated/dashboard/simulator'
+    | '/_authenticated/dashboard/transactions'
+    | '/_authenticated/dashboard/'
+    | '/api/v1/device/sync-sms'
+    | '/api/v1/payments/$id'
+    | '/api/v1/payments/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  LSlugRoute: typeof LSlugRoute
+  PayPaymentIdRoute: typeof PayPaymentIdRoute
+  ApiV1DeviceSyncSmsRoute: typeof ApiV1DeviceSyncSmsRoute
+  ApiV1PaymentsIdRoute: typeof ApiV1PaymentsIdRoute
+  ApiV1PaymentsIndexRoute: typeof ApiV1PaymentsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +265,180 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/l/$slug': {
+      id: '/l/$slug'
+      path: '/l/$slug'
+      fullPath: '/l/$slug'
+      preLoaderRoute: typeof LSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pay/$paymentId': {
+      id: '/pay/$paymentId'
+      path: '/pay/$paymentId'
+      fullPath: '/pay/$paymentId'
+      preLoaderRoute: typeof PayPaymentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard/': {
+      id: '/_authenticated/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof AuthenticatedDashboardIndexRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/branding': {
+      id: '/_authenticated/dashboard/branding'
+      path: '/branding'
+      fullPath: '/dashboard/branding'
+      preLoaderRoute: typeof AuthenticatedDashboardBrandingRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/developers': {
+      id: '/_authenticated/dashboard/developers'
+      path: '/developers'
+      fullPath: '/dashboard/developers'
+      preLoaderRoute: typeof AuthenticatedDashboardDevelopersRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/docs': {
+      id: '/_authenticated/dashboard/docs'
+      path: '/docs'
+      fullPath: '/dashboard/docs'
+      preLoaderRoute: typeof AuthenticatedDashboardDocsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/ledger': {
+      id: '/_authenticated/dashboard/ledger'
+      path: '/ledger'
+      fullPath: '/dashboard/ledger'
+      preLoaderRoute: typeof AuthenticatedDashboardLedgerRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/links': {
+      id: '/_authenticated/dashboard/links'
+      path: '/links'
+      fullPath: '/dashboard/links'
+      preLoaderRoute: typeof AuthenticatedDashboardLinksRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/numbers': {
+      id: '/_authenticated/dashboard/numbers'
+      path: '/numbers'
+      fullPath: '/dashboard/numbers'
+      preLoaderRoute: typeof AuthenticatedDashboardNumbersRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/simulator': {
+      id: '/_authenticated/dashboard/simulator'
+      path: '/simulator'
+      fullPath: '/dashboard/simulator'
+      preLoaderRoute: typeof AuthenticatedDashboardSimulatorRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/transactions': {
+      id: '/_authenticated/dashboard/transactions'
+      path: '/transactions'
+      fullPath: '/dashboard/transactions'
+      preLoaderRoute: typeof AuthenticatedDashboardTransactionsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/api/v1/device/sync-sms': {
+      id: '/api/v1/device/sync-sms'
+      path: '/api/v1/device/sync-sms'
+      fullPath: '/api/v1/device/sync-sms'
+      preLoaderRoute: typeof ApiV1DeviceSyncSmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/payments/': {
+      id: '/api/v1/payments/'
+      path: '/api/v1/payments'
+      fullPath: '/api/v1/payments/'
+      preLoaderRoute: typeof ApiV1PaymentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/payments/$id': {
+      id: '/api/v1/payments/$id'
+      path: '/api/v1/payments/$id'
+      fullPath: '/api/v1/payments/$id'
+      preLoaderRoute: typeof ApiV1PaymentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedDashboardRouteChildren {
+  AuthenticatedDashboardBrandingRoute: typeof AuthenticatedDashboardBrandingRoute
+  AuthenticatedDashboardDevelopersRoute: typeof AuthenticatedDashboardDevelopersRoute
+  AuthenticatedDashboardDocsRoute: typeof AuthenticatedDashboardDocsRoute
+  AuthenticatedDashboardLedgerRoute: typeof AuthenticatedDashboardLedgerRoute
+  AuthenticatedDashboardLinksRoute: typeof AuthenticatedDashboardLinksRoute
+  AuthenticatedDashboardNumbersRoute: typeof AuthenticatedDashboardNumbersRoute
+  AuthenticatedDashboardSimulatorRoute: typeof AuthenticatedDashboardSimulatorRoute
+  AuthenticatedDashboardTransactionsRoute: typeof AuthenticatedDashboardTransactionsRoute
+  AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
+}
+
+const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
+  {
+    AuthenticatedDashboardBrandingRoute: AuthenticatedDashboardBrandingRoute,
+    AuthenticatedDashboardDevelopersRoute:
+      AuthenticatedDashboardDevelopersRoute,
+    AuthenticatedDashboardDocsRoute: AuthenticatedDashboardDocsRoute,
+    AuthenticatedDashboardLedgerRoute: AuthenticatedDashboardLedgerRoute,
+    AuthenticatedDashboardLinksRoute: AuthenticatedDashboardLinksRoute,
+    AuthenticatedDashboardNumbersRoute: AuthenticatedDashboardNumbersRoute,
+    AuthenticatedDashboardSimulatorRoute: AuthenticatedDashboardSimulatorRoute,
+    AuthenticatedDashboardTransactionsRoute:
+      AuthenticatedDashboardTransactionsRoute,
+    AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
+  }
+
+const AuthenticatedDashboardRouteWithChildren =
+  AuthenticatedDashboardRoute._addFileChildren(
+    AuthenticatedDashboardRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  LSlugRoute: LSlugRoute,
+  PayPaymentIdRoute: PayPaymentIdRoute,
+  ApiV1DeviceSyncSmsRoute: ApiV1DeviceSyncSmsRoute,
+  ApiV1PaymentsIdRoute: ApiV1PaymentsIdRoute,
+  ApiV1PaymentsIndexRoute: ApiV1PaymentsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
