@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Gateway integration metadata and the secret-free Lovable prompt live in one shared module; client API keys stay server-side in consuming sites so copied guides cannot expose credentials.
+- External payment create/verify routes use `/api/public/v1/payments` with the same server handlers as legacy `/api/v1/payments`; key mode and brand scope come from database rows, not key prefixes, to preserve old keys while allowing plain keys.
 - Payment matching runs in the `try_match_payment` SQL function (row locks + single transaction) so replays and double-matches are impossible; server code only calls it and then fires the webhook.
 - Public money paths (checkout server fns, `/api/v1/*` routes) use `supabaseAdmin` loaded inside handlers and authenticate via hashed API keys / device secrets; never return merchant_id or internal ids from them.
 - SMS parsing lives in `src/lib/sms-parser.ts` (pure, unit-tested); raw SMS bodies are never stored — only extracted fields.

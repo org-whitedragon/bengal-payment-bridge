@@ -11,7 +11,7 @@ export const Route = createFileRoute("/l/$slug")({
   loader: ({ params }) => getLink({ data: { slug: params.slug } }),
   head: ({ loaderData }) => {
     const t = loaderData ? `${loaderData.link.title} — ${loaderData.merchant?.business_name}` : "Payment link";
-    return { meta: [{ title: t }, { name: "description", content: loaderData ? `Pay ${bdt(loaderData.link.amount)} with bKash, Nagad or Rocket` : "Payment link" }, { property: "og:title", content: t }, { property: "og:description", content: "Pay securely with bKash, Nagad or Rocket" }] };
+    return { meta: [{ property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { title: t }, { name: "description", content: loaderData ? `Pay ${bdt(loaderData.link.amount)} with bKash, Nagad or Rocket` : "Payment link" }, { property: "og:title", content: t }, { property: "og:description", content: "Pay securely with bKash, Nagad or Rocket" }] };
   },
   component: LinkPage,
 });

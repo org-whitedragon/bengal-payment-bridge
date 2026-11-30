@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { bdt, PageHeader, when } from "@/components/app/shared";
 
-export const Route = createFileRoute("/_authenticated/dashboard/ledger")({ component: Ledger });
+export const Route = createFileRoute("/_authenticated/dashboard/ledger")({ head: () => ({ meta: [{"title": "ব্যালেন্স লেজার — White Dragon Pay"}, {"name": "description", "content": "পেমেন্টের জমা ও ব্যালেন্সের হিসাব দেখুন।"}, {"property": "og:title", "content": "ব্যালেন্স লেজার — White Dragon Pay"}, {"property": "og:description", "content": "পেমেন্টের জমা ও ব্যালেন্সের হিসাব দেখুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: Ledger });
 
 function Ledger() {
   const { data = [] } = useQuery({

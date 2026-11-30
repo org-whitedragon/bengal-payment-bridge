@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { bdt, PageHeader, ProviderBadge, StatusBadge, when } from "@/components/app/shared";
 
-export const Route = createFileRoute("/_authenticated/dashboard/transactions")({ component: Tx });
+export const Route = createFileRoute("/_authenticated/dashboard/transactions")({ head: () => ({ meta: [{"title": "লেনদেন — White Dragon Pay"}, {"name": "description", "content": "পেমেন্টের অবস্থা ও লেনদেনের ইতিহাস দেখুন।"}, {"property": "og:title", "content": "লেনদেন — White Dragon Pay"}, {"property": "og:description", "content": "পেমেন্টের অবস্থা ও লেনদেনের ইতিহাস দেখুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: Tx });
 
 function Tx() {
   const [status, setStatus] = useState("all");

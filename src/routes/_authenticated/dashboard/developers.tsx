@@ -14,8 +14,14 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { CopyButton, PageHeader, useMerchant, when } from "@/components/app/shared";
 import { randomHex, randomToken, sha256Hex } from "@/lib/crypto";
 import { sendTestWebhook } from "@/lib/merchant.functions";
+import { generateApiKey } from "@/lib/api-key";
+import { GatewayDetails } from "@/components/app/gateway-details";
 
-export const Route = createFileRoute("/_authenticated/dashboard/developers")({ component: Dev });
+export const Route = createFileRoute("/_authenticated/dashboard/developers")({ component: Dev, head: () => ({ meta: [
+  { title: "API কী ও ওয়েবহুক — White Dragon Pay" }, { name: "description", content: "গেটওয়ের API কী, সংযোগ ঠিকানা ও পেমেন্ট ওয়েবহুক পরিচালনা করুন।" },
+  { property: "og:title", content: "API ও ওয়েবহুক — White Dragon Pay" }, { property: "og:description", content: "নিরাপদ API কী ও পেমেন্ট কলব্যাক সেটিংস।" },
+  { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+] }) });
 
 function Dev() {
   const qc = useQueryClient();
@@ -31,7 +37,7 @@ function Dev() {
 
   async function newKey(mode: "live" | "test") {
     if (!m) return;
-    const key = `sk_${mode}_${randomToken(32)}`;
+    const key = generateApiKey();
     const { error } = await supabase.from("api_keys").insert({ merchant_id: m.id, mode, key_prefix: key.slice(0, 14), key_hash: await sha256Hex(key), label: mode === "live" ? "Live key" : "Test key" });
     if (error) { toast.error(error.message); return; }
     setReveal({ title: `New ${mode} secret key`, value: key });
@@ -64,6 +70,7 @@ function Dev() {
   return (
     <>
       <PageHeader title="API keys & webhooks" desc="Credentials for your server and for the notification device" />
+      <GatewayDetails />
       <div className="grid gap-6">
         <Card>
           <CardHeader className="flex-row items-start justify-between gap-4 space-y-0">

@@ -17,7 +17,7 @@ import { chooseProvider, getPaymentStatus, submitTrx } from "@/lib/checkout.func
 import { sampleSms, type Provider } from "@/lib/sms-parser";
 import { randomTrxId } from "@/lib/crypto";
 
-export const Route = createFileRoute("/_authenticated/dashboard/simulator")({ component: Sim });
+export const Route = createFileRoute("/_authenticated/dashboard/simulator")({ head: () => ({ meta: [{"title": "পেমেন্ট সিমুলেটর — White Dragon Pay"}, {"name": "description", "content": "পরীক্ষামূলক পেমেন্টের নোটিফিকেশন ও ম্যাচিং যাচাই করুন।"}, {"property": "og:title", "content": "পেমেন্ট সিমুলেটর — White Dragon Pay"}, {"property": "og:description", "content": "পরীক্ষামূলক পেমেন্টের নোটিফিকেশন ও ম্যাচিং যাচাই করুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: Sim });
 
 type Step = { label: string; ok: boolean | null; detail?: string };
 

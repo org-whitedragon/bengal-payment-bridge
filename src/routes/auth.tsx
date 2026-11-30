@@ -10,7 +10,7 @@ import { Logo } from "@/components/app/logo";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
-    meta: [
+    meta: [{ property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
       { title: "Merchant sign in — White Dragon Pay" },
       { name: "description", content: "Sign in or create your merchant account to accept bKash, Nagad and Rocket payments." },
       { property: "og:title", content: "Merchant sign in — White Dragon Pay" },

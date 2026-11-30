@@ -16,8 +16,17 @@ import { Textarea } from "@/components/ui/textarea";
 import { CopyButton, useMerchant } from "@/components/app/shared";
 import { randomToken, sha256Hex } from "@/lib/crypto";
 import { brandSlugFromDomain } from "@/lib/brand-slug";
+import { generateApiKey } from "@/lib/api-key";
+import { GatewayDetails } from "@/components/app/gateway-details";
+import { GATEWAY_ORIGIN } from "@/lib/gateway-integration";
 
-export const Route = createFileRoute("/_authenticated/dashboard/brands")({ component: Brands });
+export const Route = createFileRoute("/_authenticated/dashboard/brands")({ component: Brands, head: () => ({ meta: [
+  { title: "ব্র্যান্ড ও গেটওয়ে সংযোগ — White Dragon Pay" },
+  { name: "description", content: "ব্র্যান্ড, API কী এবং ক্লায়েন্ট সাইটের পেমেন্ট সংযোগ পরিচালনা করুন।" },
+  { property: "og:title", content: "ব্র্যান্ড — White Dragon Pay" },
+  { property: "og:description", content: "ক্লায়েন্টের ব্র্যান্ড ও গেটওয়ে সংযোগ পরিচালনা।" },
+  { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+] }) });
 
 type Brand = Tables<"brands">;
 const empty = {
@@ -55,7 +64,7 @@ function Brands() {
   const [editing, setEditing] = useState<Brand | null>(null);
   const [form, setForm] = useState<Form>(empty);
   const [newKey, setNewKey] = useState<{ brand: string; key: string } | null>(null);
-  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const origin = GATEWAY_ORIGIN;
 
   const brands = useQuery({ queryKey: ["brands"], queryFn: async () => (await supabase.from("brands").select("*").order("created_at", { ascending: false })).data ?? [] });
   const keys = useQuery({ queryKey: ["brand-keys"], queryFn: async () => (await supabase.from("api_keys").select("id, brand_id, key_prefix, revoked, last_used_at").not("brand_id", "is", null).eq("revoked", false)).data ?? [] });
@@ -63,10 +72,11 @@ function Brands() {
 
   async function issueKey(brandId: string, brandName: string) {
     if (!m) return;
-    await supabase.from("api_keys").update({ revoked: true }).eq("brand_id", brandId);
-    const key = `sk_live_${randomToken(32)}`;
+    const key = generateApiKey();
     const { error } = await supabase.from("api_keys").insert({ merchant_id: m.id, brand_id: brandId, mode: "live", label: `${brandName} key`, key_prefix: key.slice(0, 14), key_hash: await sha256Hex(key) });
     if (error) throw error;
+    const { error: revokeError } = await supabase.from("api_keys").update({ revoked: true }).eq("brand_id", brandId).neq("key_hash", await sha256Hex(key));
+    if (revokeError) throw revokeError;
     setNewKey({ brand: brandName, key });
     refresh();
   }
@@ -111,11 +121,12 @@ function Brands() {
         <Button variant="outline" className="border-chart-1 text-chart-1" onClick={() => { setEditing(null); setForm(empty); setOpen(true); }}><Plus className="size-4" />Add new</Button>
       </div>
 
+      <GatewayDetails />
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {(brands.data ?? []).map((b) => {
           const k = keys.data?.find((x) => x.brand_id === b.id);
           return (
-            <Card key={b.id} className="space-y-3 border-border/60 p-5">
+            <Card key={b.id} className="min-w-0 space-y-3 border-border/60 p-5">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0"><p className="truncate text-lg font-semibold text-chart-1">{b.name}</p><p className="flex items-center gap-1 text-sm text-muted-foreground"><Globe className="size-3.5" />{b.domain ?? "No domain"}</p></div>
                 <div className="flex shrink-0 gap-2">
@@ -130,6 +141,7 @@ function Brands() {
                   <Button size="sm" variant="outline" onClick={() => { if (confirm("Generate a new key? The old key will stop working.")) void issueKey(b.id, b.name).catch((e) => toast.error(String(e))); }}><RefreshCw className="size-4" />New key</Button></div>
                 <p className="mt-1 text-xs text-muted-foreground">Key is hidden after creation. Generate a new one to replace it.</p></div>
               <p className="text-xs text-muted-foreground">Charge: {b.charge_type === "flat" ? `৳${b.charge_amount}` : `${b.charge_amount}%`} · {b.page_language === "bn" ? "বাংলা" : "English"} · {b.currency}</p>
+              <GatewayDetails compact brandName={b.name} />
             </Card>
           );
         })}
@@ -164,8 +176,9 @@ function Brands() {
       <Dialog open={!!newKey} onOpenChange={(o) => !o && setNewKey(null)}>
         <DialogContent>
           <DialogHeader><DialogTitle className="flex items-center gap-2"><KeyRound className="size-5" />API key for {newKey?.brand}</DialogTitle></DialogHeader>
-          <p className="text-sm text-muted-foreground">Copy it now — it won’t be shown again. Your client pastes this key into their site’s custom payment gateway settings.</p>
+          <p className="text-sm text-muted-foreground">এখনই কী কপি করুন; পরে আর দেখা যাবে না। ক্লায়েন্টের সাইটে প্রথমবার গেটওয়ে সংযোগ করে কী নিরাপদে সংরক্ষণ করতে হবে।</p>
           <div className="flex items-center gap-2"><code className="min-w-0 flex-1 break-all rounded-md border bg-muted p-3 text-xs">{newKey?.key}</code>{newKey && <CopyButton value={newKey.key} />}</div>
+          <GatewayDetails compact {...(newKey ? { brandName: newKey.brand } : {})} />
         </DialogContent>
       </Dialog>
     </>

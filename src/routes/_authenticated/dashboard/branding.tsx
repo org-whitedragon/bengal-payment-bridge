@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PageHeader, useMerchant } from "@/components/app/shared";
 
-export const Route = createFileRoute("/_authenticated/dashboard/branding")({ component: Branding });
+export const Route = createFileRoute("/_authenticated/dashboard/branding")({ head: () => ({ meta: [{"title": "চেকআউট ব্র্যান্ডিং — White Dragon Pay"}, {"name": "description", "content": "ব্যবসার নাম, লোগো ও চেকআউটের থিম পরিচালনা করুন।"}, {"property": "og:title", "content": "চেকআউট ব্র্যান্ডিং — White Dragon Pay"}, {"property": "og:description", "content": "ব্যবসার নাম, লোগো ও চেকআউটের থিম পরিচালনা করুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: Branding });
 
 function Branding() {
   const { data: m } = useMerchant();

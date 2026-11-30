@@ -1,12 +1,13 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { hmacSha256Hex, sha256Hex } from "./crypto";
 import type { ParsedTransaction, Provider } from "./sms-parser";
+import { readApiKey } from "./api-key";
 
 export type Mode = "live" | "test";
 
 export async function authenticateApiKey(request: Request) {
-  const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "").trim();
-  if (!token || !/^sk_(live|test)_/.test(token)) return null;
+  const token = readApiKey(request.headers);
+  if (!token) return null;
   const hash = await sha256Hex(token);
   const { data } = await supabaseAdmin.from("api_keys").select("id, merchant_id, mode, revoked, brand_id").eq("key_hash", hash).maybeSingle();
   if (!data || data.revoked) return null;
@@ -86,8 +87,8 @@ export async function deliverWebhook(merchantId: string, paymentId: string | nul
 }
 
 export function publicPayment(p: Record<string, unknown>) {
-  const { merchant_id: _m, payment_number_id: _n, link_id: _l, ...rest } = p;
-  return rest;
+  const allowed = ["id", "invoice_id", "status", "amount", "currency", "provider", "trx_id", "mode", "created_at", "paid_at", "expires_at"];
+  return Object.fromEntries(allowed.filter((key) => key in p).map((key) => [key, p[key]]));
 }
 
 export async function matchAndNotify(paymentId: string) {

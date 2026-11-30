@@ -10,6 +10,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "নিজের ব্র্যান্ডে বিকাশ, নগদ, রকেট পেমেন্ট নিন। TrxID অটো ভেরিফাই, নম্বর রোটেশন ও সাইন করা ওয়েবহুক।" },
       { property: "og:title", content: "White Dragon Pay — অটোমেটেড MFS পেমেন্ট গেটওয়ে" },
       { property: "og:description", content: "নিজের ব্র্যান্ডে বিকাশ, নগদ, রকেট পেমেন্ট নিন, অর্ডার কনফার্ম হবে অটোমেটিক।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Landing,
@@ -28,7 +30,7 @@ const steps = [
   { n: "০১", t: "অ্যাকাউন্ট খুলুন", d: "ফ্রি রেজিস্টার করে ড্যাশবোর্ডে ঢুকুন।" },
   { n: "০২", t: "ফোন কানেক্ট করুন", d: "অ্যান্ড্রয়েড অ্যাপে Activation Key বসান।" },
   { n: "০৩", t: "নম্বর ও ব্র্যান্ড যোগ করুন", d: "নিজের বিকাশ, নগদ, রকেট নম্বর দিন।" },
-  { n: "০৪", t: "পেমেন্ট নিন", d: "API কী ওয়েবসাইটে বসালেই চালু।" },
+  { n: "০৪", t: "পেমেন্ট নিন", d: "সংযোগ গাইড দিয়ে সাইটে গেটওয়ে যুক্ত করুন।" },
 ];
 
 function Landing() {

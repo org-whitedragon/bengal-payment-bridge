@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { bdt, ProviderBadge, StatusBadge, when } from "@/components/app/shared";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/_authenticated/dashboard/")({ component: Overview });
+export const Route = createFileRoute("/_authenticated/dashboard/")({ head: () => ({ meta: [{"title": "লেনদেনের সারাংশ — White Dragon Pay"}, {"name": "description", "content": "ব্র্যান্ড, পেমেন্ট ও লেনদেনের সারাংশ দেখুন।"}, {"property": "og:title", "content": "লেনদেনের সারাংশ — White Dragon Pay"}, {"property": "og:description", "content": "ব্র্যান্ড, পেমেন্ট ও লেনদেনের সারাংশ দেখুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: Overview });
 
 const RANGES = { today: 1, "7d": 7, "30d": 30 } as const;
 type Range = keyof typeof RANGES;

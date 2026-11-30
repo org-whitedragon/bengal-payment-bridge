@@ -15,7 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { bdt, PROVIDER_META, useMerchant } from "@/components/app/shared";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/_authenticated/dashboard/numbers")({ component: MobileBanking });
+export const Route = createFileRoute("/_authenticated/dashboard/numbers")({ head: () => ({ meta: [{"title": "মোবাইল ব্যাংকিং — White Dragon Pay"}, {"name": "description", "content": "ব্র্যান্ডের পেমেন্ট নম্বর ও দৈনিক সীমা পরিচালনা করুন।"}, {"property": "og:title", "content": "মোবাইল ব্যাংকিং — White Dragon Pay"}, {"property": "og:description", "content": "ব্র্যান্ডের পেমেন্ট নম্বর ও দৈনিক সীমা পরিচালনা করুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: MobileBanking });
 
 const PROVIDERS = ["bkash", "nagad", "rocket", "upay"] as const;
 const TYPES = [

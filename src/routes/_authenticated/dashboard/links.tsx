@@ -12,7 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { bdt, CopyButton, PageHeader, useMerchant } from "@/components/app/shared";
 
-export const Route = createFileRoute("/_authenticated/dashboard/links")({ component: Links });
+export const Route = createFileRoute("/_authenticated/dashboard/links")({ head: () => ({ meta: [{"title": "পেমেন্ট লিংক — White Dragon Pay"}, {"name": "description", "content": "কাস্টমারদের জন্য পেমেন্ট লিংক তৈরি ও পরিচালনা করুন।"}, {"property": "og:title", "content": "পেমেন্ট লিংক — White Dragon Pay"}, {"property": "og:description", "content": "কাস্টমারদের জন্য পেমেন্ট লিংক তৈরি ও পরিচালনা করুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: Links });
 
 function Links() {
   const qc = useQueryClient();

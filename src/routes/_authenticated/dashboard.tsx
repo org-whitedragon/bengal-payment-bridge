@@ -10,7 +10,7 @@ import { useMerchant } from "@/components/app/shared";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard — White Dragon Pay" }, { name: "description", content: "Merchant dashboard" }, { property: "og:title", content: "Dashboard — White Dragon Pay" }, { property: "og:description", content: "Merchant dashboard" }] }),
+  head: () => ({ meta: [{ property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { title: "Dashboard — White Dragon Pay" }, { name: "description", content: "Merchant dashboard" }, { property: "og:title", content: "Dashboard — White Dragon Pay" }, { property: "og:description", content: "Merchant dashboard" }] }),
   component: Layout,
 });
 

@@ -32,6 +32,8 @@ import { Route as ApiV1DevicePingRouteImport } from './routes/api/v1/device/ping
 import { Route as ApiV1DeviceSyncSmsRouteImport } from './routes/api/v1/device/sync-sms'
 import { Route as ApiV1PaymentsIndexRouteImport } from './routes/api/v1/payments/index'
 import { Route as ApiV1PaymentsIdRouteImport } from './routes/api/v1/payments/$id'
+import { Route as ApiPublicV1PaymentsIndexRouteImport } from './routes/api/public/v1/payments/index'
+import { Route as ApiPublicV1PaymentsIdRouteImport } from './routes/api/public/v1/payments/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -159,6 +161,17 @@ const ApiV1PaymentsIdRoute = ApiV1PaymentsIdRouteImport.update({
   path: '/api/v1/payments/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicV1PaymentsIndexRoute =
+  ApiPublicV1PaymentsIndexRouteImport.update({
+    id: '/api/public/v1/payments/',
+    path: '/api/public/v1/payments/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV1PaymentsIdRoute = ApiPublicV1PaymentsIdRouteImport.update({
+  id: '/api/public/v1/payments/$id',
+  path: '/api/public/v1/payments/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -183,6 +196,8 @@ export interface FileRoutesByFullPath {
   '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
   '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
   '/api/v1/payments/': typeof ApiV1PaymentsIndexRoute
+  '/api/public/v1/payments/$id': typeof ApiPublicV1PaymentsIdRoute
+  '/api/public/v1/payments/': typeof ApiPublicV1PaymentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -206,6 +221,8 @@ export interface FileRoutesByTo {
   '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
   '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
   '/api/v1/payments': typeof ApiV1PaymentsIndexRoute
+  '/api/public/v1/payments/$id': typeof ApiPublicV1PaymentsIdRoute
+  '/api/public/v1/payments': typeof ApiPublicV1PaymentsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -232,6 +249,8 @@ export interface FileRoutesById {
   '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
   '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
   '/api/v1/payments/': typeof ApiV1PaymentsIndexRoute
+  '/api/public/v1/payments/$id': typeof ApiPublicV1PaymentsIdRoute
+  '/api/public/v1/payments/': typeof ApiPublicV1PaymentsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -258,6 +277,8 @@ export interface FileRouteTypes {
     | '/api/v1/device/sync-sms'
     | '/api/v1/payments/$id'
     | '/api/v1/payments/'
+    | '/api/public/v1/payments/$id'
+    | '/api/public/v1/payments/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -281,6 +302,8 @@ export interface FileRouteTypes {
     | '/api/v1/device/sync-sms'
     | '/api/v1/payments/$id'
     | '/api/v1/payments'
+    | '/api/public/v1/payments/$id'
+    | '/api/public/v1/payments'
   id:
     | '__root__'
     | '/'
@@ -306,6 +329,8 @@ export interface FileRouteTypes {
     | '/api/v1/device/sync-sms'
     | '/api/v1/payments/$id'
     | '/api/v1/payments/'
+    | '/api/public/v1/payments/$id'
+    | '/api/public/v1/payments/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -319,6 +344,8 @@ export interface RootRouteChildren {
   ApiV1DeviceSyncSmsRoute: typeof ApiV1DeviceSyncSmsRoute
   ApiV1PaymentsIdRoute: typeof ApiV1PaymentsIdRoute
   ApiV1PaymentsIndexRoute: typeof ApiV1PaymentsIndexRoute
+  ApiPublicV1PaymentsIdRoute: typeof ApiPublicV1PaymentsIdRoute
+  ApiPublicV1PaymentsIndexRoute: typeof ApiPublicV1PaymentsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -484,6 +511,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1PaymentsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/v1/payments/': {
+      id: '/api/public/v1/payments/'
+      path: '/api/public/v1/payments'
+      fullPath: '/api/public/v1/payments/'
+      preLoaderRoute: typeof ApiPublicV1PaymentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/payments/$id': {
+      id: '/api/public/v1/payments/$id'
+      path: '/api/public/v1/payments/$id'
+      fullPath: '/api/public/v1/payments/$id'
+      preLoaderRoute: typeof ApiPublicV1PaymentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -548,6 +589,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1DeviceSyncSmsRoute: ApiV1DeviceSyncSmsRoute,
   ApiV1PaymentsIdRoute: ApiV1PaymentsIdRoute,
   ApiV1PaymentsIndexRoute: ApiV1PaymentsIndexRoute,
+  ApiPublicV1PaymentsIdRoute: ApiPublicV1PaymentsIdRoute,
+  ApiPublicV1PaymentsIndexRoute: ApiPublicV1PaymentsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

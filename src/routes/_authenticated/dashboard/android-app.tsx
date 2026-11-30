@@ -3,7 +3,7 @@ import { BellRing, KeyRound, ShieldCheck, Smartphone } from "lucide-react";
 import type React from "react";
 import { Card } from "@/components/ui/card";
 
-export const Route = createFileRoute("/_authenticated/dashboard/android-app")({ component: AndroidApp });
+export const Route = createFileRoute("/_authenticated/dashboard/android-app")({ head: () => ({ meta: [{"title": "অ্যান্ড্রয়েড রিডার — White Dragon Pay"}, {"name": "description", "content": "White Dragon Pay নোটিফিকেশন রিডার ডাউনলোড করুন।"}, {"property": "og:title", "content": "অ্যান্ড্রয়েড রিডার — White Dragon Pay"}, {"property": "og:description", "content": "White Dragon Pay নোটিফিকেশন রিডার ডাউনলোড করুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: AndroidApp });
 
 const steps = [
   { icon: Smartphone, title: "Install the app", body: "Download and install the notification reader app on the Android phone that has your bKash, Nagad and Rocket SIM and apps." },
