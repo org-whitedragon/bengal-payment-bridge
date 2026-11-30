@@ -14,6 +14,81 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_audit_logs: {
+        Row: {
+          action: string
+          changes: Json
+          created_at: string
+          entity_id: string | null
+          entity_type: string
+          id: string
+          session_id: string | null
+        }
+        Insert: {
+          action: string
+          changes?: Json
+          created_at?: string
+          entity_id?: string | null
+          entity_type: string
+          id?: string
+          session_id?: string | null
+        }
+        Update: {
+          action?: string
+          changes?: Json
+          created_at?: string
+          entity_id?: string | null
+          entity_type?: string
+          id?: string
+          session_id?: string | null
+        }
+        Relationships: []
+      }
+      admin_login_limits: {
+        Row: {
+          attempts: number
+          key_hash: string
+          window_start: string
+        }
+        Insert: {
+          attempts?: number
+          key_hash: string
+          window_start?: string
+        }
+        Update: {
+          attempts?: number
+          key_hash?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
+      admin_sessions: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          revoked: boolean
+          token_hash: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          expires_at: string
+          id?: string
+          revoked?: boolean
+          token_hash: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          revoked?: boolean
+          token_hash?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       api_keys: {
         Row: {
           brand_id: string | null
@@ -64,6 +139,29 @@ export type Database = {
             columns: ["merchant_id"]
             isOneToOne: false
             referencedRelation: "merchants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      brand_controls: {
+        Row: {
+          brand_id: string
+          suspended: boolean
+        }
+        Insert: {
+          brand_id: string
+          suspended?: boolean
+        }
+        Update: {
+          brand_id?: string
+          suspended?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "brand_controls_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: true
+            referencedRelation: "brands"
             referencedColumns: ["id"]
           },
         ]
@@ -294,6 +392,29 @@ export type Database = {
             columns: ["payment_id"]
             isOneToOne: false
             referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      merchant_controls: {
+        Row: {
+          merchant_id: string
+          suspended: boolean
+        }
+        Insert: {
+          merchant_id: string
+          suspended?: boolean
+        }
+        Update: {
+          merchant_id?: string
+          suspended?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "merchant_controls_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: true
+            referencedRelation: "merchants"
             referencedColumns: ["id"]
           },
         ]
@@ -544,6 +665,42 @@ export type Database = {
           },
         ]
       }
+      platform_support: {
+        Row: {
+          id: boolean
+          telegram_url: string
+          updated_at: string
+        }
+        Insert: {
+          id?: boolean
+          telegram_url?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          telegram_url?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       webhook_deliveries: {
         Row: {
           created_at: string
@@ -606,6 +763,25 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_edit: {
+        Args: {
+          _entity: string
+          _id: string
+          _patch: Json
+          _token_hash: string
+        }
+        Returns: undefined
+      }
+      admin_overview: { Args: never; Returns: Json }
+      admin_set_support: {
+        Args: { _token_hash: string; _url: string }
+        Returns: undefined
+      }
+      assert_gateway_enabled: {
+        Args: { _brand_id?: string; _merchant_id: string }
+        Returns: boolean
+      }
+      consume_admin_login: { Args: { _key: string }; Returns: boolean }
       my_merchant_id: { Args: never; Returns: string }
       try_match_payment: { Args: { _payment_id: string }; Returns: string }
     }

@@ -11,6 +11,7 @@ export async function authenticateApiKey(request: Request) {
   const hash = await sha256Hex(token);
   const { data } = await supabaseAdmin.from("api_keys").select("id, merchant_id, mode, revoked, brand_id").eq("key_hash", hash).maybeSingle();
   if (!data || data.revoked) return null;
+  if (!await gatewayEnabled(data.merchant_id, data.brand_id)) return null;
   await supabaseAdmin.from("api_keys").update({ last_used_at: new Date().toISOString() }).eq("id", data.id);
   return { merchantId: data.merchant_id, mode: data.mode as Mode, brandId: data.brand_id };
 }
@@ -21,12 +22,19 @@ export async function authenticateDevice(request: Request) {
   const hash = await sha256Hex(token);
   const { data } = await supabaseAdmin.from("devices").select("id, merchant_id, active").eq("secret_hash", hash).maybeSingle();
   if (!data || !data.active) return null;
+  if (!await gatewayEnabled(data.merchant_id)) return null;
   await supabaseAdmin.from("devices").update({ last_seen_at: new Date().toISOString() }).eq("id", data.id);
   return { deviceId: data.id, merchantId: data.merchant_id };
 }
 
 /** Picks the next number in the pool with remaining daily capacity (auto SIM switching). */
+export async function gatewayEnabled(merchantId: string, brandId: string | null = null) {
+  const { data, error } = await supabaseAdmin.rpc("assert_gateway_enabled", { _merchant_id: merchantId, ...(brandId ? { _brand_id: brandId } : {}) });
+  return !error && data === true;
+}
+
 export async function pickNumber(merchantId: string, provider: string, amount: number, brandId: string | null = null) {
+  if (!await gatewayEnabled(merchantId, brandId)) return null;
   const today = new Date().toISOString().slice(0, 10);
   const { data } = await supabaseAdmin
     .from("payment_numbers")

@@ -44,3 +44,9 @@ use the editor.
 ## Android app
 - Android reader source is in `android/` (plain Java, no Gradle); `android/build.sh` rebuilds `public/downloads/white-dragon-pay.apk` using aapt2/r8/apksig jars from Google maven. Why: sandbox has no Gradle/Android Studio and the nix android SDK fails to build. The app checks its key via `POST /api/v1/device/ping` and shows live status. Only the app signing keystore (not in repo) must stay the same for updates.
 - Plugin compatibility: any POST to `/`, `/api/*` or `/api/public/v1/payments/*` goes to `handleAnyPost` (paths with "verify" verify, others create), bodies may be JSON or form with alias fields, and all payment responses carry CORS + `status: true/false`. Why: client panels append their own paths (e.g. `/api/checkout-v2`) to whatever base URL is entered.
+
+## Owner administration
+- Owner administration uses an isolated portal with no links in merchant/public navigation; every privileged read/write verifies an encrypted cookie, an unexpired revocable database session and the owner role. Why: merchant sessions must never grant platform access.
+- Keep admin credentials in server-only secrets; create sessions only after a timing-safe password comparison and a durable rate-limit check. Why: client state and hidden URLs are not authorization.
+- Admin changes use allowlisted, transactional SQL operations with audit logs; completed payments and ledger entries are not manually editable. Why: platform control must preserve financial history and matching integrity.
+- Merchant and brand suspension controls are service-only and enforced at payment/authentication/ingestion entry points and database triggers. Why: merchants cannot bypass suspension by editing their own settings.

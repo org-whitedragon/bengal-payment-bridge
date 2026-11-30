@@ -7,6 +7,10 @@ async function loadPayment(id: string) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: p } = await supabaseAdmin.from("payments").select("*").eq("id", id).maybeSingle();
   if (!p) throw new Error("Payment not found");
+  if (p.status !== "paid") {
+    const { gatewayEnabled } = await import("./gateway.server");
+    if (!await gatewayEnabled(p.merchant_id, p.brand_id)) throw new Error("এই গেটওয়ে সাময়িকভাবে বন্ধ আছে। সহায়তার জন্য মার্চেন্টের সঙ্গে যোগাযোগ করুন।");
+  }
   if ((p.status === "pending") && new Date(p.expires_at).getTime() < Date.now()) {
     await supabaseAdmin.from("payments").update({ status: "expired" }).eq("id", id).eq("status", "pending");
     p.status = "expired";

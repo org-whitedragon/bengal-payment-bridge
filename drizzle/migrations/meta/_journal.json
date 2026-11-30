@@ -15,6 +15,20 @@
       "when": 1796074588411,
       "tag": "0001_brands",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796080790617,
+      "tag": "0002_isolated_owner_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796080905714,
+      "tag": "0003_admin_reporting_and_support",
+      "breakpoints": true
     }
   ]
 }

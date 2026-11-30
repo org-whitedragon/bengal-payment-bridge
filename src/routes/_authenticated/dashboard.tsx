@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Logo } from "@/components/app/logo";
+import { SupportLink } from "@/components/app/support-link";
 import { useMerchant } from "@/components/app/shared";
 import { cn } from "@/lib/utils";
 
@@ -82,6 +83,7 @@ function Layout() {
         {settingsOpen && <div className="ml-4 space-y-1">{settings.map((n) => <NavLink key={n.to} n={n} onClick={close} />)}</div>}
         <p className="px-3 pb-1 pt-4 text-sm font-medium text-sidebar-foreground/55">Others</p>
         {others.map((n) => <NavLink key={n.to} n={n} onClick={close} />)}
+        <SupportLink />
       </nav>
       <button
         onClick={async () => { await supabase.auth.signOut(); void navigate({ to: "/auth" }); }}

@@ -4,7 +4,7 @@
 - [x] Show gateway name/URLs in Brands, Developers and Docs, with secure Lovable prompt and server-only snippets.
 - [x] Verify final mobile layout and authenticated API create/read; all 19 tests passed.
 # Isolated owner administration
-- [ ] Add separate owner password login and encrypted, revocable admin sessions with rate limiting.
-- [ ] Build overview, users, brands, transactions, devices, numbers, keys, settings and audit views.
-- [ ] Enforce merchant/brand suspension across payment entry points; publish Telegram support settings.
-- [ ] Verify access denial, admin operations, layout and tests; commit changes.
+- [x] Add separate owner password login and encrypted, revocable admin sessions with rate limiting.
+- [x] Build overview, users, brands, transactions, devices, numbers, keys, settings and audit views.
+- [x] Enforce merchant/brand suspension across payment entry points; publish Telegram support settings.
+- [x] Verify access denial, admin operations, layout and tests; 34 tests passed, desktop/mobile and real owner login verified.

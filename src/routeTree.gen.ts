@@ -12,9 +12,19 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as OwnerConsole7e29RouteImport } from './routes/owner-console-7e29'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as LSlugRouteImport } from './routes/l/$slug'
+import { Route as OwnerConsole7e29IndexRouteImport } from './routes/owner-console-7e29/index'
+import { Route as OwnerConsole7e29AuditRouteImport } from './routes/owner-console-7e29/audit'
+import { Route as OwnerConsole7e29BrandsRouteImport } from './routes/owner-console-7e29/brands'
+import { Route as OwnerConsole7e29DevicesRouteImport } from './routes/owner-console-7e29/devices'
+import { Route as OwnerConsole7e29KeysRouteImport } from './routes/owner-console-7e29/keys'
+import { Route as OwnerConsole7e29NumbersRouteImport } from './routes/owner-console-7e29/numbers'
+import { Route as OwnerConsole7e29SettingsRouteImport } from './routes/owner-console-7e29/settings'
+import { Route as OwnerConsole7e29TransactionsRouteImport } from './routes/owner-console-7e29/transactions'
+import { Route as OwnerConsole7e29UsersRouteImport } from './routes/owner-console-7e29/users'
 import { Route as PayPaymentIdRouteImport } from './routes/pay/$paymentId'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard/index'
 import { Route as AuthenticatedDashboardAndroidAppRouteImport } from './routes/_authenticated/dashboard/android-app'
@@ -51,6 +61,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OwnerConsole7e29Route = OwnerConsole7e29RouteImport.update({
+  id: '/owner-console-7e29',
+  path: '/owner-console-7e29',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -65,6 +80,53 @@ const LSlugRoute = LSlugRouteImport.update({
   id: '/l/$slug',
   path: '/l/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const OwnerConsole7e29IndexRoute = OwnerConsole7e29IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => OwnerConsole7e29Route,
+} as any)
+const OwnerConsole7e29AuditRoute = OwnerConsole7e29AuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => OwnerConsole7e29Route,
+} as any)
+const OwnerConsole7e29BrandsRoute = OwnerConsole7e29BrandsRouteImport.update({
+  id: '/brands',
+  path: '/brands',
+  getParentRoute: () => OwnerConsole7e29Route,
+} as any)
+const OwnerConsole7e29DevicesRoute = OwnerConsole7e29DevicesRouteImport.update({
+  id: '/devices',
+  path: '/devices',
+  getParentRoute: () => OwnerConsole7e29Route,
+} as any)
+const OwnerConsole7e29KeysRoute = OwnerConsole7e29KeysRouteImport.update({
+  id: '/keys',
+  path: '/keys',
+  getParentRoute: () => OwnerConsole7e29Route,
+} as any)
+const OwnerConsole7e29NumbersRoute = OwnerConsole7e29NumbersRouteImport.update({
+  id: '/numbers',
+  path: '/numbers',
+  getParentRoute: () => OwnerConsole7e29Route,
+} as any)
+const OwnerConsole7e29SettingsRoute =
+  OwnerConsole7e29SettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => OwnerConsole7e29Route,
+  } as any)
+const OwnerConsole7e29TransactionsRoute =
+  OwnerConsole7e29TransactionsRouteImport.update({
+    id: '/transactions',
+    path: '/transactions',
+    getParentRoute: () => OwnerConsole7e29Route,
+  } as any)
+const OwnerConsole7e29UsersRoute = OwnerConsole7e29UsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => OwnerConsole7e29Route,
 } as any)
 const PayPaymentIdRoute = PayPaymentIdRouteImport.update({
   id: '/pay/$paymentId',
@@ -189,10 +251,20 @@ const ApiPublicV1PaymentsIdRoute = ApiPublicV1PaymentsIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/owner-console-7e29': typeof OwnerConsole7e29RouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/api/$': typeof ApiSplatRoute
   '/l/$slug': typeof LSlugRoute
+  '/owner-console-7e29/audit': typeof OwnerConsole7e29AuditRoute
+  '/owner-console-7e29/brands': typeof OwnerConsole7e29BrandsRoute
+  '/owner-console-7e29/devices': typeof OwnerConsole7e29DevicesRoute
+  '/owner-console-7e29/keys': typeof OwnerConsole7e29KeysRoute
+  '/owner-console-7e29/numbers': typeof OwnerConsole7e29NumbersRoute
+  '/owner-console-7e29/settings': typeof OwnerConsole7e29SettingsRoute
+  '/owner-console-7e29/transactions': typeof OwnerConsole7e29TransactionsRoute
+  '/owner-console-7e29/users': typeof OwnerConsole7e29UsersRoute
   '/pay/$paymentId': typeof PayPaymentIdRoute
+  '/owner-console-7e29/': typeof OwnerConsole7e29IndexRoute
   '/dashboard/android-app': typeof AuthenticatedDashboardAndroidAppRoute
   '/dashboard/branding': typeof AuthenticatedDashboardBrandingRoute
   '/dashboard/brands': typeof AuthenticatedDashboardBrandsRoute
@@ -219,7 +291,16 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/api/$': typeof ApiSplatRoute
   '/l/$slug': typeof LSlugRoute
+  '/owner-console-7e29/audit': typeof OwnerConsole7e29AuditRoute
+  '/owner-console-7e29/brands': typeof OwnerConsole7e29BrandsRoute
+  '/owner-console-7e29/devices': typeof OwnerConsole7e29DevicesRoute
+  '/owner-console-7e29/keys': typeof OwnerConsole7e29KeysRoute
+  '/owner-console-7e29/numbers': typeof OwnerConsole7e29NumbersRoute
+  '/owner-console-7e29/settings': typeof OwnerConsole7e29SettingsRoute
+  '/owner-console-7e29/transactions': typeof OwnerConsole7e29TransactionsRoute
+  '/owner-console-7e29/users': typeof OwnerConsole7e29UsersRoute
   '/pay/$paymentId': typeof PayPaymentIdRoute
+  '/owner-console-7e29': typeof OwnerConsole7e29IndexRoute
   '/dashboard/android-app': typeof AuthenticatedDashboardAndroidAppRoute
   '/dashboard/branding': typeof AuthenticatedDashboardBrandingRoute
   '/dashboard/brands': typeof AuthenticatedDashboardBrandsRoute
@@ -246,10 +327,20 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/owner-console-7e29': typeof OwnerConsole7e29RouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/api/$': typeof ApiSplatRoute
   '/l/$slug': typeof LSlugRoute
+  '/owner-console-7e29/audit': typeof OwnerConsole7e29AuditRoute
+  '/owner-console-7e29/brands': typeof OwnerConsole7e29BrandsRoute
+  '/owner-console-7e29/devices': typeof OwnerConsole7e29DevicesRoute
+  '/owner-console-7e29/keys': typeof OwnerConsole7e29KeysRoute
+  '/owner-console-7e29/numbers': typeof OwnerConsole7e29NumbersRoute
+  '/owner-console-7e29/settings': typeof OwnerConsole7e29SettingsRoute
+  '/owner-console-7e29/transactions': typeof OwnerConsole7e29TransactionsRoute
+  '/owner-console-7e29/users': typeof OwnerConsole7e29UsersRoute
   '/pay/$paymentId': typeof PayPaymentIdRoute
+  '/owner-console-7e29/': typeof OwnerConsole7e29IndexRoute
   '/_authenticated/dashboard/android-app': typeof AuthenticatedDashboardAndroidAppRoute
   '/_authenticated/dashboard/branding': typeof AuthenticatedDashboardBrandingRoute
   '/_authenticated/dashboard/brands': typeof AuthenticatedDashboardBrandsRoute
@@ -276,10 +367,20 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/owner-console-7e29'
     | '/dashboard'
     | '/api/$'
     | '/l/$slug'
+    | '/owner-console-7e29/audit'
+    | '/owner-console-7e29/brands'
+    | '/owner-console-7e29/devices'
+    | '/owner-console-7e29/keys'
+    | '/owner-console-7e29/numbers'
+    | '/owner-console-7e29/settings'
+    | '/owner-console-7e29/transactions'
+    | '/owner-console-7e29/users'
     | '/pay/$paymentId'
+    | '/owner-console-7e29/'
     | '/dashboard/android-app'
     | '/dashboard/branding'
     | '/dashboard/brands'
@@ -306,7 +407,16 @@ export interface FileRouteTypes {
     | '/auth'
     | '/api/$'
     | '/l/$slug'
+    | '/owner-console-7e29/audit'
+    | '/owner-console-7e29/brands'
+    | '/owner-console-7e29/devices'
+    | '/owner-console-7e29/keys'
+    | '/owner-console-7e29/numbers'
+    | '/owner-console-7e29/settings'
+    | '/owner-console-7e29/transactions'
+    | '/owner-console-7e29/users'
     | '/pay/$paymentId'
+    | '/owner-console-7e29'
     | '/dashboard/android-app'
     | '/dashboard/branding'
     | '/dashboard/brands'
@@ -332,10 +442,20 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/owner-console-7e29'
     | '/_authenticated/dashboard'
     | '/api/$'
     | '/l/$slug'
+    | '/owner-console-7e29/audit'
+    | '/owner-console-7e29/brands'
+    | '/owner-console-7e29/devices'
+    | '/owner-console-7e29/keys'
+    | '/owner-console-7e29/numbers'
+    | '/owner-console-7e29/settings'
+    | '/owner-console-7e29/transactions'
+    | '/owner-console-7e29/users'
     | '/pay/$paymentId'
+    | '/owner-console-7e29/'
     | '/_authenticated/dashboard/android-app'
     | '/_authenticated/dashboard/branding'
     | '/_authenticated/dashboard/brands'
@@ -362,6 +482,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  OwnerConsole7e29Route: typeof OwnerConsole7e29RouteWithChildren
   ApiSplatRoute: typeof ApiSplatRoute
   LSlugRoute: typeof LSlugRoute
   PayPaymentIdRoute: typeof PayPaymentIdRoute
@@ -398,6 +519,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/owner-console-7e29': {
+      id: '/owner-console-7e29'
+      path: '/owner-console-7e29'
+      fullPath: '/owner-console-7e29'
+      preLoaderRoute: typeof OwnerConsole7e29RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -418,6 +546,69 @@ declare module '@tanstack/react-router' {
       fullPath: '/l/$slug'
       preLoaderRoute: typeof LSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/owner-console-7e29/': {
+      id: '/owner-console-7e29/'
+      path: '/'
+      fullPath: '/owner-console-7e29/'
+      preLoaderRoute: typeof OwnerConsole7e29IndexRouteImport
+      parentRoute: typeof OwnerConsole7e29Route
+    }
+    '/owner-console-7e29/audit': {
+      id: '/owner-console-7e29/audit'
+      path: '/audit'
+      fullPath: '/owner-console-7e29/audit'
+      preLoaderRoute: typeof OwnerConsole7e29AuditRouteImport
+      parentRoute: typeof OwnerConsole7e29Route
+    }
+    '/owner-console-7e29/brands': {
+      id: '/owner-console-7e29/brands'
+      path: '/brands'
+      fullPath: '/owner-console-7e29/brands'
+      preLoaderRoute: typeof OwnerConsole7e29BrandsRouteImport
+      parentRoute: typeof OwnerConsole7e29Route
+    }
+    '/owner-console-7e29/devices': {
+      id: '/owner-console-7e29/devices'
+      path: '/devices'
+      fullPath: '/owner-console-7e29/devices'
+      preLoaderRoute: typeof OwnerConsole7e29DevicesRouteImport
+      parentRoute: typeof OwnerConsole7e29Route
+    }
+    '/owner-console-7e29/keys': {
+      id: '/owner-console-7e29/keys'
+      path: '/keys'
+      fullPath: '/owner-console-7e29/keys'
+      preLoaderRoute: typeof OwnerConsole7e29KeysRouteImport
+      parentRoute: typeof OwnerConsole7e29Route
+    }
+    '/owner-console-7e29/numbers': {
+      id: '/owner-console-7e29/numbers'
+      path: '/numbers'
+      fullPath: '/owner-console-7e29/numbers'
+      preLoaderRoute: typeof OwnerConsole7e29NumbersRouteImport
+      parentRoute: typeof OwnerConsole7e29Route
+    }
+    '/owner-console-7e29/settings': {
+      id: '/owner-console-7e29/settings'
+      path: '/settings'
+      fullPath: '/owner-console-7e29/settings'
+      preLoaderRoute: typeof OwnerConsole7e29SettingsRouteImport
+      parentRoute: typeof OwnerConsole7e29Route
+    }
+    '/owner-console-7e29/transactions': {
+      id: '/owner-console-7e29/transactions'
+      path: '/transactions'
+      fullPath: '/owner-console-7e29/transactions'
+      preLoaderRoute: typeof OwnerConsole7e29TransactionsRouteImport
+      parentRoute: typeof OwnerConsole7e29Route
+    }
+    '/owner-console-7e29/users': {
+      id: '/owner-console-7e29/users'
+      path: '/users'
+      fullPath: '/owner-console-7e29/users'
+      preLoaderRoute: typeof OwnerConsole7e29UsersRouteImport
+      parentRoute: typeof OwnerConsole7e29Route
     }
     '/pay/$paymentId': {
       id: '/pay/$paymentId'
@@ -619,10 +810,38 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface OwnerConsole7e29RouteChildren {
+  OwnerConsole7e29AuditRoute: typeof OwnerConsole7e29AuditRoute
+  OwnerConsole7e29BrandsRoute: typeof OwnerConsole7e29BrandsRoute
+  OwnerConsole7e29DevicesRoute: typeof OwnerConsole7e29DevicesRoute
+  OwnerConsole7e29KeysRoute: typeof OwnerConsole7e29KeysRoute
+  OwnerConsole7e29NumbersRoute: typeof OwnerConsole7e29NumbersRoute
+  OwnerConsole7e29SettingsRoute: typeof OwnerConsole7e29SettingsRoute
+  OwnerConsole7e29TransactionsRoute: typeof OwnerConsole7e29TransactionsRoute
+  OwnerConsole7e29UsersRoute: typeof OwnerConsole7e29UsersRoute
+  OwnerConsole7e29IndexRoute: typeof OwnerConsole7e29IndexRoute
+}
+
+const OwnerConsole7e29RouteChildren: OwnerConsole7e29RouteChildren = {
+  OwnerConsole7e29AuditRoute: OwnerConsole7e29AuditRoute,
+  OwnerConsole7e29BrandsRoute: OwnerConsole7e29BrandsRoute,
+  OwnerConsole7e29DevicesRoute: OwnerConsole7e29DevicesRoute,
+  OwnerConsole7e29KeysRoute: OwnerConsole7e29KeysRoute,
+  OwnerConsole7e29NumbersRoute: OwnerConsole7e29NumbersRoute,
+  OwnerConsole7e29SettingsRoute: OwnerConsole7e29SettingsRoute,
+  OwnerConsole7e29TransactionsRoute: OwnerConsole7e29TransactionsRoute,
+  OwnerConsole7e29UsersRoute: OwnerConsole7e29UsersRoute,
+  OwnerConsole7e29IndexRoute: OwnerConsole7e29IndexRoute,
+}
+
+const OwnerConsole7e29RouteWithChildren =
+  OwnerConsole7e29Route._addFileChildren(OwnerConsole7e29RouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  OwnerConsole7e29Route: OwnerConsole7e29RouteWithChildren,
   ApiSplatRoute: ApiSplatRoute,
   LSlugRoute: LSlugRoute,
   PayPaymentIdRoute: PayPaymentIdRoute,
