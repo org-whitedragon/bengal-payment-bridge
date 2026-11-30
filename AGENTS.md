@@ -43,3 +43,4 @@ use the editor.
 
 ## Android app
 - Android reader source is in `android/` (plain Java, no Gradle); `android/build.sh` rebuilds `public/downloads/white-dragon-pay.apk` using aapt2/r8/apksig jars from Google maven. Why: sandbox has no Gradle/Android Studio and the nix android SDK fails to build. The app checks its key via `POST /api/v1/device/ping` and shows live status. Only the app signing keystore (not in repo) must stay the same for updates.
+- Plugin compatibility: any POST to `/`, `/api/*` or `/api/public/v1/payments/*` goes to `handleAnyPost` (paths with "verify" verify, others create), bodies may be JSON or form with alias fields, and all payment responses carry CORS + `status: true/false`. Why: client panels append their own paths (e.g. `/api/checkout-v2`) to whatever base URL is entered.

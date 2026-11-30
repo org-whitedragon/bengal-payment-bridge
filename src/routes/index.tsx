@@ -4,6 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/app/logo";
 
 export const Route = createFileRoute("/")({
+  // Plugins given only the domain as base URL POST here; treat it as payment creation.
+  server: { handlers: {
+    OPTIONS: async () => (await import("@/lib/payment-api.server")).handleOptions(),
+    POST: async ({ request }) => (await import("@/lib/payment-api.server")).handleAnyPost(request),
+  } },
   head: () => ({
     meta: [
       { title: "White Dragon Pay — bKash, Nagad, Rocket অটোমেটেড পেমেন্ট গেটওয়ে" },

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as LSlugRouteImport } from './routes/l/$slug'
 import { Route as PayPaymentIdRouteImport } from './routes/pay/$paymentId'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard/index'
@@ -33,6 +34,7 @@ import { Route as ApiV1DeviceSyncSmsRouteImport } from './routes/api/v1/device/s
 import { Route as ApiV1PaymentsIndexRouteImport } from './routes/api/v1/payments/index'
 import { Route as ApiV1PaymentsIdRouteImport } from './routes/api/v1/payments/$id'
 import { Route as ApiPublicV1PaymentsIndexRouteImport } from './routes/api/public/v1/payments/index'
+import { Route as ApiPublicV1PaymentsSplatRouteImport } from './routes/api/public/v1/payments/$'
 import { Route as ApiPublicV1PaymentsIdRouteImport } from './routes/api/public/v1/payments/$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +55,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiSplatRoute = ApiSplatRouteImport.update({
+  id: '/api/$',
+  path: '/api/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const LSlugRoute = LSlugRouteImport.update({
   id: '/l/$slug',
@@ -167,6 +174,12 @@ const ApiPublicV1PaymentsIndexRoute =
     path: '/api/public/v1/payments/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicV1PaymentsSplatRoute =
+  ApiPublicV1PaymentsSplatRouteImport.update({
+    id: '/api/public/v1/payments/$',
+    path: '/api/public/v1/payments/$',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicV1PaymentsIdRoute = ApiPublicV1PaymentsIdRouteImport.update({
   id: '/api/public/v1/payments/$id',
   path: '/api/public/v1/payments/$id',
@@ -177,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/api/$': typeof ApiSplatRoute
   '/l/$slug': typeof LSlugRoute
   '/pay/$paymentId': typeof PayPaymentIdRoute
   '/dashboard/android-app': typeof AuthenticatedDashboardAndroidAppRoute
@@ -196,12 +210,14 @@ export interface FileRoutesByFullPath {
   '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
   '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
   '/api/v1/payments/': typeof ApiV1PaymentsIndexRoute
+  '/api/public/v1/payments/$': typeof ApiPublicV1PaymentsSplatRoute
   '/api/public/v1/payments/$id': typeof ApiPublicV1PaymentsIdRoute
   '/api/public/v1/payments/': typeof ApiPublicV1PaymentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/api/$': typeof ApiSplatRoute
   '/l/$slug': typeof LSlugRoute
   '/pay/$paymentId': typeof PayPaymentIdRoute
   '/dashboard/android-app': typeof AuthenticatedDashboardAndroidAppRoute
@@ -221,6 +237,7 @@ export interface FileRoutesByTo {
   '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
   '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
   '/api/v1/payments': typeof ApiV1PaymentsIndexRoute
+  '/api/public/v1/payments/$': typeof ApiPublicV1PaymentsSplatRoute
   '/api/public/v1/payments/$id': typeof ApiPublicV1PaymentsIdRoute
   '/api/public/v1/payments': typeof ApiPublicV1PaymentsIndexRoute
 }
@@ -230,6 +247,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/api/$': typeof ApiSplatRoute
   '/l/$slug': typeof LSlugRoute
   '/pay/$paymentId': typeof PayPaymentIdRoute
   '/_authenticated/dashboard/android-app': typeof AuthenticatedDashboardAndroidAppRoute
@@ -249,6 +267,7 @@ export interface FileRoutesById {
   '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
   '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
   '/api/v1/payments/': typeof ApiV1PaymentsIndexRoute
+  '/api/public/v1/payments/$': typeof ApiPublicV1PaymentsSplatRoute
   '/api/public/v1/payments/$id': typeof ApiPublicV1PaymentsIdRoute
   '/api/public/v1/payments/': typeof ApiPublicV1PaymentsIndexRoute
 }
@@ -258,6 +277,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/dashboard'
+    | '/api/$'
     | '/l/$slug'
     | '/pay/$paymentId'
     | '/dashboard/android-app'
@@ -277,12 +297,14 @@ export interface FileRouteTypes {
     | '/api/v1/device/sync-sms'
     | '/api/v1/payments/$id'
     | '/api/v1/payments/'
+    | '/api/public/v1/payments/$'
     | '/api/public/v1/payments/$id'
     | '/api/public/v1/payments/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
+    | '/api/$'
     | '/l/$slug'
     | '/pay/$paymentId'
     | '/dashboard/android-app'
@@ -302,6 +324,7 @@ export interface FileRouteTypes {
     | '/api/v1/device/sync-sms'
     | '/api/v1/payments/$id'
     | '/api/v1/payments'
+    | '/api/public/v1/payments/$'
     | '/api/public/v1/payments/$id'
     | '/api/public/v1/payments'
   id:
@@ -310,6 +333,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/_authenticated/dashboard'
+    | '/api/$'
     | '/l/$slug'
     | '/pay/$paymentId'
     | '/_authenticated/dashboard/android-app'
@@ -329,6 +353,7 @@ export interface FileRouteTypes {
     | '/api/v1/device/sync-sms'
     | '/api/v1/payments/$id'
     | '/api/v1/payments/'
+    | '/api/public/v1/payments/$'
     | '/api/public/v1/payments/$id'
     | '/api/public/v1/payments/'
   fileRoutesById: FileRoutesById
@@ -337,6 +362,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ApiSplatRoute: typeof ApiSplatRoute
   LSlugRoute: typeof LSlugRoute
   PayPaymentIdRoute: typeof PayPaymentIdRoute
   CBrandPaymentIdRoute: typeof CBrandPaymentIdRoute
@@ -344,6 +370,7 @@ export interface RootRouteChildren {
   ApiV1DeviceSyncSmsRoute: typeof ApiV1DeviceSyncSmsRoute
   ApiV1PaymentsIdRoute: typeof ApiV1PaymentsIdRoute
   ApiV1PaymentsIndexRoute: typeof ApiV1PaymentsIndexRoute
+  ApiPublicV1PaymentsSplatRoute: typeof ApiPublicV1PaymentsSplatRoute
   ApiPublicV1PaymentsIdRoute: typeof ApiPublicV1PaymentsIdRoute
   ApiPublicV1PaymentsIndexRoute: typeof ApiPublicV1PaymentsIndexRoute
 }
@@ -377,6 +404,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/$': {
+      id: '/api/$'
+      path: '/api/$'
+      fullPath: '/api/$'
+      preLoaderRoute: typeof ApiSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/l/$slug': {
       id: '/l/$slug'
@@ -518,6 +552,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicV1PaymentsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/v1/payments/$': {
+      id: '/api/public/v1/payments/$'
+      path: '/api/public/v1/payments/$'
+      fullPath: '/api/public/v1/payments/$'
+      preLoaderRoute: typeof ApiPublicV1PaymentsSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/v1/payments/$id': {
       id: '/api/public/v1/payments/$id'
       path: '/api/public/v1/payments/$id'
@@ -582,6 +623,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ApiSplatRoute: ApiSplatRoute,
   LSlugRoute: LSlugRoute,
   PayPaymentIdRoute: PayPaymentIdRoute,
   CBrandPaymentIdRoute: CBrandPaymentIdRoute,
@@ -589,6 +631,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1DeviceSyncSmsRoute: ApiV1DeviceSyncSmsRoute,
   ApiV1PaymentsIdRoute: ApiV1PaymentsIdRoute,
   ApiV1PaymentsIndexRoute: ApiV1PaymentsIndexRoute,
+  ApiPublicV1PaymentsSplatRoute: ApiPublicV1PaymentsSplatRoute,
   ApiPublicV1PaymentsIdRoute: ApiPublicV1PaymentsIdRoute,
   ApiPublicV1PaymentsIndexRoute: ApiPublicV1PaymentsIndexRoute,
 }

@@ -50,3 +50,27 @@ describe("payment API", () => {
     expect(await response.json()).toEqual({ id, amount: 200, status: "COMPLETED" });
   });
 });
+describe("plugin compatibility", () => {
+  it("accepts string amounts and redirect_url/full_name aliases", async () => {
+    const { normalizeCreateBody } = await import("@/lib/payment-api.server");
+    expect(normalizeCreateBody({ amount: "500", redirect_url: "https://shop.bd/ok", full_name: "Rahim", order_id: 7 }))
+      .toEqual({ amount: 500, success_url: "https://shop.bd/ok", customer_name: "Rahim", invoice_id: "7" });
+  });
+  it("creates from form-encoded bodies and returns status true", async () => {
+    const req = new Request("https://gateway.example/api/checkout-v2", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "amount=300&invoice_id=INV-9" });
+    const { handleAnyPost } = await import("@/lib/payment-api.server");
+    const response = await handleAnyPost(req);
+    const body = await response.json();
+    expect(response.status).toBe(201);
+    expect(body.status).toBe(true);
+    expect(response.headers.get("access-control-allow-origin")).toBe("*");
+    expect(mocks.create).toHaveBeenCalledWith("merchant", "live", { amount: 300, invoice_id: "INV-9", brand_id: "brand" });
+  });
+  it("routes verify paths to a scoped payment read", async () => {
+    mocks.maybeSingle.mockResolvedValue({ data: { id, amount: 200, status: "paid", merchant_id: "merchant", brand_id: "brand" } });
+    const req = new Request("https://gateway.example/api/verify-payment", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ payment_id: id }) });
+    const { handleAnyPost } = await import("@/lib/payment-api.server");
+    expect((await (await handleAnyPost(req)).json()).status).toBe("COMPLETED");
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+});
