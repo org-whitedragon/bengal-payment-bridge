@@ -38,3 +38,6 @@ use the editor.
 - Number picking prefers the brand's own `payment_numbers`, then the merchant's shared (null `brand_id`) ones. Why: clients can bring their own wallets without losing fallback.
 - Brand custom CSS is injected on checkout with `<` stripped; brand custom JS is stored but never executed. Why: checkout shares an origin with the dashboard session.
 - Dashboard uses the `.dark` navy/green tokens by default (toggle saved in localStorage); checkout uses `--checkout-*` tokens and the Hind Siliguri font.
+
+## Android app
+- Android reader source is in `android/` (plain Java, no Gradle); `android/build.sh` rebuilds `public/downloads/white-dragon-pay.apk`. Why: sandbox has no Gradle/Android Studio. Only the app signing keystore (not in repo) must stay the same for updates.

@@ -5,9 +5,9 @@ import { Card } from "@/components/ui/card";
 export const Route = createFileRoute("/_authenticated/dashboard/android-app")({ component: AndroidApp });
 
 const steps = [
-  { icon: Smartphone, title: "Install the app", body: "Install the notification reader app on the Android phone that has your bKash, Nagad, Rocket or Upay SIM and apps." },
-  { icon: BellRing, title: "Allow notification access", body: "Open the app and allow it to read notifications and SMS. Turn off battery optimisation so it keeps running." },
-  { icon: KeyRound, title: "Enter the activation key", body: "Go to Devices, add the phone, and type its activation key into the app. Reading starts immediately." },
+  { icon: Smartphone, title: "Install the app", body: "Download and install the notification reader app on the Android phone that has your bKash, Nagad and Rocket SIM and apps." },
+  { icon: BellRing, title: "Allow notification access", body: "Open the app and tap the three buttons: allow notification access, allow SMS, and turn off battery optimisation so it keeps running." },
+  { icon: KeyRound, title: "Enter the activation key", body: "Go to Devices, add the phone, then paste its activation key into the app and tap Save & Activate. Reading starts immediately." },
   { icon: ShieldCheck, title: "Payments approve themselves", body: "When money arrives, the app sends the TrxID and amount. If a customer entered the same TrxID, the payment is approved and your client is notified." },
 ];
 
@@ -18,8 +18,8 @@ function AndroidApp() {
       <h1 className="mb-6 text-5xl font-bold tracking-tight">Android App</h1>
       <Card className="mb-6 border-border/60 p-6">
         <p className="text-lg font-semibold">Notification Reader</p>
-        <p className="mt-1 text-sm text-muted-foreground">The phone app is not available for download yet. When it is ready, the download button will appear here.</p>
-        <button disabled className="mt-4 rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground opacity-50">Download APK (coming soon)</button>
+        <p className="mt-1 text-sm text-muted-foreground">Android 6.0 or newer. Install it on the phone that receives your bKash, Nagad and Rocket money. If Android warns about an unknown source, allow it once for your browser.</p>
+        <a href="/downloads/white-dragon-pay.apk" download className="mt-4 inline-block rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground hover:opacity-90">Download APK</a>
       </Card>
       <div className="grid gap-5 md:grid-cols-2">
         {steps.map((s, i) => (
