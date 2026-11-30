@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BellRing, KeyRound, ShieldCheck, Smartphone } from "lucide-react";
+import type React from "react";
 import { Card } from "@/components/ui/card";
 
 export const Route = createFileRoute("/_authenticated/dashboard/android-app")({ component: AndroidApp });
@@ -11,6 +12,27 @@ const steps = [
   { icon: ShieldCheck, title: "Payments approve themselves", body: "When money arrives, the app sends the TrxID and amount. If a customer entered the same TrxID, the payment is approved and your client is notified." },
 ];
 
+const APK_URL = "/downloads/white-dragon-pay.apk";
+
+async function downloadApk(e: React.MouseEvent<HTMLAnchorElement>) {
+  e.preventDefault();
+  try {
+    const res = await fetch(APK_URL, { credentials: "include" });
+    if (!res.ok) throw new Error(String(res.status));
+    const blob = new Blob([await res.arrayBuffer()], { type: "application/vnd.android.package-archive" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "white-dragon-pay.apk";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  } catch {
+    window.open(APK_URL, "_blank");
+  }
+}
+
 function AndroidApp() {
   const origin = typeof window !== "undefined" ? window.location.origin : "";
   return (
@@ -19,7 +41,7 @@ function AndroidApp() {
       <Card className="mb-6 border-border/60 p-6">
         <p className="text-lg font-semibold">Notification Reader</p>
         <p className="mt-1 text-sm text-muted-foreground">Android 6.0 or newer. Install it on the phone that receives your bKash, Nagad and Rocket money. If Android warns about an unknown source, allow it once for your browser.</p>
-        <a href="/downloads/white-dragon-pay.apk" download className="mt-4 inline-block rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground hover:opacity-90">Download APK</a>
+        <a href={APK_URL} download="white-dragon-pay.apk" onClick={downloadApk} className="mt-4 inline-block rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground hover:opacity-90">Download APK</a>
       </Card>
       <div className="grid gap-5 md:grid-cols-2">
         {steps.map((s, i) => (
