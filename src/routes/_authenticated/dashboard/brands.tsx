@@ -21,9 +21,9 @@ import { GatewayDetails } from "@/components/app/gateway-details";
 import { GATEWAY_ORIGIN } from "@/lib/gateway-integration";
 
 export const Route = createFileRoute("/_authenticated/dashboard/brands")({ component: Brands, head: () => ({ meta: [
-  { title: "ব্র্যান্ড ও গেটওয়ে সংযোগ — White Dragon Pay" },
+  { title: "ব্র্যান্ড ও গেটওয়ে সংযোগ — AUTO PAY" },
   { name: "description", content: "ব্র্যান্ড, API কী এবং ক্লায়েন্ট সাইটের পেমেন্ট সংযোগ পরিচালনা করুন।" },
-  { property: "og:title", content: "ব্র্যান্ড — White Dragon Pay" },
+  { property: "og:title", content: "ব্র্যান্ড — AUTO PAY" },
   { property: "og:description", content: "ক্লায়েন্টের ব্র্যান্ড ও গেটওয়ে সংযোগ পরিচালনা।" },
   { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
 ] }) });

@@ -210,7 +210,7 @@ function AdminLogin() {
         </div>
       </main>
       <footer className="px-6 py-5 text-center text-xs text-muted-foreground">
-        White Dragon Pay · Owner Administration
+        AUTO PAY · Owner Administration
       </footer>
     </div>
   );

@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { CopyButton, useMerchant } from "@/components/app/shared";
 import { randomToken, sha256Hex } from "@/lib/crypto";
 
-export const Route = createFileRoute("/_authenticated/dashboard/devices")({ head: () => ({ meta: [{"title": "ডিভাইস — White Dragon Pay"}, {"name": "description", "content": "পেমেন্ট নোটিফিকেশন পড়ার ডিভাইস পরিচালনা করুন।"}, {"property": "og:title", "content": "ডিভাইস — White Dragon Pay"}, {"property": "og:description", "content": "পেমেন্ট নোটিফিকেশন পড়ার ডিভাইস পরিচালনা করুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: Devices });
+export const Route = createFileRoute("/_authenticated/dashboard/devices")({ head: () => ({ meta: [{"title": "ডিভাইস — AUTO PAY"}, {"name": "description", "content": "পেমেন্ট নোটিফিকেশন পড়ার ডিভাইস পরিচালনা করুন।"}, {"property": "og:title", "content": "ডিভাইস — AUTO PAY"}, {"property": "og:description", "content": "পেমেন্ট নোটিফিকেশন পড়ার ডিভাইস পরিচালনা করুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: Devices });
 
 function fmt(s: string) {
   return new Date(s).toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });

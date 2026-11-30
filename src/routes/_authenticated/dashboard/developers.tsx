@@ -18,8 +18,8 @@ import { generateApiKey } from "@/lib/api-key";
 import { GatewayDetails } from "@/components/app/gateway-details";
 
 export const Route = createFileRoute("/_authenticated/dashboard/developers")({ component: Dev, head: () => ({ meta: [
-  { title: "API কী ও ওয়েবহুক — White Dragon Pay" }, { name: "description", content: "গেটওয়ের API কী, সংযোগ ঠিকানা ও পেমেন্ট ওয়েবহুক পরিচালনা করুন।" },
-  { property: "og:title", content: "API ও ওয়েবহুক — White Dragon Pay" }, { property: "og:description", content: "নিরাপদ API কী ও পেমেন্ট কলব্যাক সেটিংস।" },
+  { title: "API কী ও ওয়েবহুক — AUTO PAY" }, { name: "description", content: "গেটওয়ের API কী, সংযোগ ঠিকানা ও পেমেন্ট ওয়েবহুক পরিচালনা করুন।" },
+  { property: "og:title", content: "API ও ওয়েবহুক — AUTO PAY" }, { property: "og:description", content: "নিরাপদ API কী ও পেমেন্ট কলব্যাক সেটিংস।" },
   { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
 ] }) });
 

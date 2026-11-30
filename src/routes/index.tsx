@@ -11,9 +11,9 @@ export const Route = createFileRoute("/")({
   } },
   head: () => ({
     meta: [
-      { title: "White Dragon Pay — bKash, Nagad, Rocket অটোমেটেড পেমেন্ট গেটওয়ে" },
+      { title: "AUTO PAY — bKash, Nagad, Rocket অটোমেটেড পেমেন্ট গেটওয়ে" },
       { name: "description", content: "নিজের ব্র্যান্ডে বিকাশ, নগদ, রকেট পেমেন্ট নিন। TrxID অটো ভেরিফাই, নম্বর রোটেশন ও সাইন করা ওয়েবহুক।" },
-      { property: "og:title", content: "White Dragon Pay — অটোমেটেড MFS পেমেন্ট গেটওয়ে" },
+      { property: "og:title", content: "AUTO PAY — অটোমেটেড MFS পেমেন্ট গেটওয়ে" },
       { property: "og:description", content: "নিজের ব্র্যান্ডে বিকাশ, নগদ, রকেট পেমেন্ট নিন, অর্ডার কনফার্ম হবে অটোমেটিক।" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -82,7 +82,7 @@ function Landing() {
         </section>
       </div>
       <section className="mx-auto max-w-6xl px-6 pb-20">
-        <h2 className="text-center text-3xl font-bold">কেন White Dragon Pay?</h2>
+        <h2 className="text-center text-3xl font-bold">কেন AUTO PAY?</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {features.map((f) => (
             <div key={f.t} className="rounded-xl border bg-card p-6 transition-colors hover:border-primary/50">
@@ -116,7 +116,7 @@ function Landing() {
           </div>
         </div>
       </section>
-      <footer className="border-t py-6 text-center text-sm text-muted-foreground">© {new Date().getFullYear()} White Dragon Pay</footer>
+      <footer className="border-t py-6 text-center text-sm text-muted-foreground">© {new Date().getFullYear()} AUTO PAY</footer>
     </div>
   );
 }

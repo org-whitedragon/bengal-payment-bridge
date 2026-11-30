@@ -3,7 +3,7 @@ import { BellRing, KeyRound, ShieldCheck, Smartphone } from "lucide-react";
 import type React from "react";
 import { Card } from "@/components/ui/card";
 
-export const Route = createFileRoute("/_authenticated/dashboard/android-app")({ head: () => ({ meta: [{"title": "অ্যান্ড্রয়েড রিডার — White Dragon Pay"}, {"name": "description", "content": "White Dragon Pay নোটিফিকেশন রিডার ডাউনলোড করুন।"}, {"property": "og:title", "content": "অ্যান্ড্রয়েড রিডার — White Dragon Pay"}, {"property": "og:description", "content": "White Dragon Pay নোটিফিকেশন রিডার ডাউনলোড করুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: AndroidApp });
+export const Route = createFileRoute("/_authenticated/dashboard/android-app")({ head: () => ({ meta: [{"title": "অ্যান্ড্রয়েড রিডার — AUTO PAY"}, {"name": "description", "content": "AUTO PAY নোটিফিকেশন রিডার ডাউনলোড করুন।"}, {"property": "og:title", "content": "অ্যান্ড্রয়েড রিডার — AUTO PAY"}, {"property": "og:description", "content": "AUTO PAY নোটিফিকেশন রিডার ডাউনলোড করুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: AndroidApp });
 
 const steps = [
   { icon: Smartphone, title: "Install the app", body: "Download and install the notification reader app on the Android phone that has your bKash, Nagad and Rocket SIM and apps." },
@@ -23,7 +23,7 @@ async function downloadApk(e: React.MouseEvent<HTMLAnchorElement>) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "white-dragon-pay.apk";
+    a.download = "auto-pay.apk";
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -41,7 +41,7 @@ function AndroidApp() {
       <Card className="mb-6 border-border/60 p-6">
         <p className="text-lg font-semibold">Notification Reader</p>
         <p className="mt-1 text-sm text-muted-foreground">Android 6.0 or newer. Install it on the phone that receives your bKash, Nagad and Rocket money. If Android warns about an unknown source, allow it once for your browser.</p>
-        <a href={APK_URL} download="white-dragon-pay.apk" onClick={downloadApk} className="mt-4 inline-block rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground hover:opacity-90">Download APK</a>
+        <a href={APK_URL} download="auto-pay.apk" onClick={downloadApk} className="mt-4 inline-block rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground hover:opacity-90">Download APK</a>
       </Card>
       <div className="grid gap-5 md:grid-cols-2">
         {steps.map((s, i) => (

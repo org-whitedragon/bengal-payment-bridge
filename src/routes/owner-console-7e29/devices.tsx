@@ -4,9 +4,9 @@ export const Route = createFileRoute("/owner-console-7e29/devices")({
   loader: () => initialAdminData("devices"),
   head: () => ({
     meta: [
-      { title: "ডিভাইস — White Dragon Pay Owner" },
-      { name: "description", content: "White Dragon Pay ব্যক্তিগত প্রশাসন" },
-      { property: "og:title", content: "ডিভাইস — White Dragon Pay Owner" },
+      { title: "ডিভাইস — AUTO PAY Owner" },
+      { name: "description", content: "AUTO PAY ব্যক্তিগত প্রশাসন" },
+      { property: "og:title", content: "ডিভাইস — AUTO PAY Owner" },
       { property: "og:description", content: "মালিকের ব্যক্তিগত প্রশাসন" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

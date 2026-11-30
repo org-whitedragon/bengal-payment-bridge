@@ -282,7 +282,7 @@ export function AdminDataView({ view, initial }: { view: View; initial: Result |
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = `white-dragon-${view}.csv`;
+    a.download = `auto-pay-${view}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -291,7 +291,7 @@ export function AdminDataView({ view, initial }: { view: View; initial: Result |
       <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="mb-1 text-xs font-semibold uppercase text-primary">
-            White Dragon Pay / Administration
+            AUTO PAY / Administration
           </p>
           <h1 className="text-2xl font-semibold">{titles[view]}</h1>
         </div>

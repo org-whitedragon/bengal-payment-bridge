@@ -1,9 +1,14 @@
 import { cn } from "@/lib/utils";
+import logo from "@/assets/auto-pay-logo.png";
+import { GATEWAY_NAME } from "@/lib/gateway-integration";
+
 export function Logo({ invert }: { invert?: boolean }) {
   return (
-    <div className="flex items-center gap-2">
-      <div className={cn("grid size-8 place-items-center rounded-lg font-mono text-sm font-bold", invert ? "bg-sidebar-primary text-sidebar-primary-foreground" : "bg-primary text-primary-foreground")}>WD</div>
-      <span className={cn("text-lg font-bold tracking-tight", invert ? "text-sidebar-foreground" : "text-foreground")}>White Dragon <span className={invert ? "text-sidebar-primary" : "text-primary"}>Pay</span></span>
+    <div className="flex shrink-0 items-center gap-2.5" aria-label={GATEWAY_NAME}>
+      <img src={logo} alt="" width={128} height={128} className="size-9 shrink-0 object-contain" />
+      <span className={cn("whitespace-nowrap font-dash text-lg font-bold", invert ? "text-sidebar-foreground" : "text-foreground")}>
+        AUTO <span className={invert ? "text-sidebar-primary" : "text-primary"}>PAY</span>
+      </span>
     </div>
   );
 }

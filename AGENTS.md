@@ -50,3 +50,7 @@ use the editor.
 - Keep admin credentials in server-only secrets; create sessions only after a timing-safe password comparison and a durable rate-limit check. Why: client state and hidden URLs are not authorization.
 - Admin changes use allowlisted, transactional SQL operations with audit logs; completed payments and ledger entries are not manually editable. Why: platform control must preserve financial history and matching integrity.
 - Merchant and brand suspension controls are service-only and enforced at payment/authentication/ingestion entry points and database triggers. Why: merchants cannot bypass suspension by editing their own settings.
+
+## Brand presentation
+- Render the shared logo component with the generated transparent logo asset; derive the browser favicon from the same asset so navigation and browser identity stay consistent.
+- Preserve existing service URLs and Android package/download paths during display-name rebranding so installed readers and client integrations keep working.

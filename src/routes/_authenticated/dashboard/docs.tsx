@@ -7,8 +7,8 @@ import { GatewayDetails } from "@/components/app/gateway-details";
 import { GATEWAY_ORIGIN, PAYMENT_ENDPOINT, lovableIntegrationPrompt } from "@/lib/gateway-integration";
 
 export const Route = createFileRoute("/_authenticated/dashboard/docs")({ component: Docs, head: () => ({ meta: [
-  { title: "সংযোগ গাইড — White Dragon Pay" }, { name: "description", content: "Lovable, কাস্টম সাইট ও PHP-তে নিরাপদ পেমেন্ট সংযোগের গাইড ও কোড।" },
-  { property: "og:title", content: "পেমেন্ট সংযোগ গাইড — White Dragon Pay" }, { property: "og:description", content: "API URL, Lovable প্রম্পট ও নিরাপদ পেমেন্ট যাচাই।" },
+  { title: "সংযোগ গাইড — AUTO PAY" }, { name: "description", content: "Lovable, কাস্টম সাইট ও PHP-তে নিরাপদ পেমেন্ট সংযোগের গাইড ও কোড।" },
+  { property: "og:title", content: "পেমেন্ট সংযোগ গাইড — AUTO PAY" }, { property: "og:description", content: "API URL, Lovable প্রম্পট ও নিরাপদ পেমেন্ট যাচাই।" },
   { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
 ] }) });
 
@@ -32,7 +32,7 @@ function Snippets({ snippets }: { snippets: Record<string, string> }) {
 }
 
 
-const tanstackExample = `// Server function: keep WHITE_DRAGON_API_KEY in managed Secrets.
+const tanstackExample = `// Server function: keep AUTO_PAY_API_KEY in managed Secrets.
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
@@ -46,7 +46,7 @@ export const beginPayment = createServerFn({ method: "POST" })
       .select("id, total, status").eq("id", data.orderId)
       .eq("user_id", context.userId).single();
     if (!order || order.status !== "pending") throw new Error("Order unavailable");
-    const key = process.env["WHITE_DRAGON_API_KEY"];
+    const key = process.env["AUTO_PAY_API_KEY"];
     if (!key) throw new Error("Gateway is not configured");
     const response = await fetch("${PAYMENT_ENDPOINT}", {
       method: "POST",
@@ -71,7 +71,7 @@ function Docs() {
   const base = GATEWAY_ORIGIN;
   const create = {
     cURL: `curl -X POST ${PAYMENT_ENDPOINT} \\
-  -H "Authorization: Bearer $WHITE_DRAGON_API_KEY" \\
+  -H "Authorization: Bearer $AUTO_PAY_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"amount": 1250, "invoice_id": "INV-2049", "customer_phone": "01712345678",
        "success_url": "https://shop.com.bd/thanks", "cancel_url": "https://shop.com.bd/cart",
@@ -81,7 +81,7 @@ $ch = curl_init("${PAYMENT_ENDPOINT}");
 curl_setopt_array($ch, [
   CURLOPT_POST => true,
   CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_HTTPHEADER => ["Authorization: Bearer " . getenv("WHITE_DRAGON_API_KEY"), "Content-Type: application/json"],
+  CURLOPT_HTTPHEADER => ["Authorization: Bearer " . getenv("AUTO_PAY_API_KEY"), "Content-Type: application/json"],
   CURLOPT_POSTFIELDS => json_encode([
     "amount" => 1250, "invoice_id" => "INV-2049",
     "success_url" => "https://shop.com.bd/thanks",
@@ -92,7 +92,7 @@ header("Location: " . $res["checkout_url"]);`,
     "Node.js": `const res = await fetch("${PAYMENT_ENDPOINT}", {
   method: "POST",
   headers: {
-    Authorization: \`Bearer \${process.env["WHITE_DRAGON_API_KEY"]}\`,
+    Authorization: \`Bearer \${process.env["AUTO_PAY_API_KEY"]}\`,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({ amount: 1250, invoice_id: "INV-2049", success_url: "https://shop.com.bd/thanks" }),
@@ -101,14 +101,14 @@ const { payment_id, checkout_url } = await res.json();
 // redirect the customer to checkout_url`,
   };
   const verify = {
-    cURL: `curl ${PAYMENT_ENDPOINT}/{payment_id} -H "Authorization: Bearer $WHITE_DRAGON_API_KEY"`,
+    cURL: `curl ${PAYMENT_ENDPOINT}/{payment_id} -H "Authorization: Bearer $AUTO_PAY_API_KEY"`,
     PHP: `$ch = curl_init("${PAYMENT_ENDPOINT}/" . $paymentId);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ["Authorization: Bearer " . getenv("WHITE_DRAGON_API_KEY")]);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ["Authorization: Bearer " . getenv("AUTO_PAY_API_KEY")]);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 $p = json_decode(curl_exec($ch), true);
 if ($p["status"] === "COMPLETED") { /* fulfil order */ }`,
     "Node.js": `const p = await fetch(\`${PAYMENT_ENDPOINT}/\${paymentId}\`, {
-  headers: { Authorization: \`Bearer \${process.env["WHITE_DRAGON_API_KEY"]}\` },
+  headers: { Authorization: \`Bearer \${process.env["AUTO_PAY_API_KEY"]}\` },
 }).then((r) => r.json());
 if (p.status === "COMPLETED") { /* fulfil order */ }`,
   };
