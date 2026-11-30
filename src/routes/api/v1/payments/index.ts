@@ -21,8 +21,13 @@ export const Route = createFileRoute("/api/v1/payments/")({
         if (!auth) return Response.json({ error: "invalid_api_key" }, { status: 401 });
         const parsed = schema.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return Response.json({ error: "invalid_payload", issues: parsed.error.issues }, { status: 422 });
-        const p = await g.createPayment(auth.merchantId, auth.mode, parsed.data);
-        const url = await g.checkoutUrl(auth.merchantId, p.id, new URL(request.url).origin);
+        if (auth.brandId) {
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const { data: b } = await supabaseAdmin.from("brands").select("active").eq("id", auth.brandId).single();
+          if (!b?.active) return Response.json({ error: "brand_inactive" }, { status: 403 });
+        }
+        const p = await g.createPayment(auth.merchantId, auth.mode, { ...parsed.data, brand_id: auth.brandId });
+        const url = await g.checkoutUrl(auth.merchantId, p.id, new URL(request.url).origin, auth.brandId);
         return Response.json({ payment_id: p.id, checkout_url: url, status: p.status, amount: Number(p.amount), mode: p.mode, expires_at: p.expires_at }, { status: 201 });
       },
     },

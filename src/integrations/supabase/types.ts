@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       api_keys: {
         Row: {
+          brand_id: string | null
           created_at: string
           id: string
           key_hash: string
@@ -27,6 +28,7 @@ export type Database = {
           revoked: boolean
         }
         Insert: {
+          brand_id?: string | null
           created_at?: string
           id?: string
           key_hash: string
@@ -38,6 +40,7 @@ export type Database = {
           revoked?: boolean
         }
         Update: {
+          brand_id?: string | null
           created_at?: string
           id?: string
           key_hash?: string
@@ -50,7 +53,91 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "api_keys_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "api_keys_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: false
+            referencedRelation: "merchants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      brands: {
+        Row: {
+          active: boolean
+          charge_amount: number
+          charge_type: string
+          created_at: string
+          currency: string
+          custom_css: string | null
+          custom_js: string | null
+          domain: string | null
+          facebook_id: string | null
+          id: string
+          mail_service: boolean
+          merchant_id: string
+          mobile_number: string | null
+          name: string
+          page_design: string
+          page_language: string
+          payment_pending: boolean
+          slug: string
+          support_email: string | null
+          whatsapp_number: string | null
+        }
+        Insert: {
+          active?: boolean
+          charge_amount?: number
+          charge_type?: string
+          created_at?: string
+          currency?: string
+          custom_css?: string | null
+          custom_js?: string | null
+          domain?: string | null
+          facebook_id?: string | null
+          id?: string
+          mail_service?: boolean
+          merchant_id: string
+          mobile_number?: string | null
+          name: string
+          page_design?: string
+          page_language?: string
+          payment_pending?: boolean
+          slug: string
+          support_email?: string | null
+          whatsapp_number?: string | null
+        }
+        Update: {
+          active?: boolean
+          charge_amount?: number
+          charge_type?: string
+          created_at?: string
+          currency?: string
+          custom_css?: string | null
+          custom_js?: string | null
+          domain?: string | null
+          facebook_id?: string | null
+          id?: string
+          mail_service?: boolean
+          merchant_id?: string
+          mobile_number?: string | null
+          name?: string
+          page_design?: string
+          page_language?: string
+          payment_pending?: boolean
+          slug?: string
+          support_email?: string | null
+          whatsapp_number?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "brands_merchant_id_fkey"
             columns: ["merchant_id"]
             isOneToOne: false
             referencedRelation: "merchants"
@@ -304,6 +391,7 @@ export type Database = {
         Row: {
           account_type: string
           active: boolean
+          brand_id: string | null
           created_at: string
           daily_limit: number
           id: string
@@ -317,6 +405,7 @@ export type Database = {
         Insert: {
           account_type?: string
           active?: boolean
+          brand_id?: string | null
           created_at?: string
           daily_limit?: number
           id?: string
@@ -330,6 +419,7 @@ export type Database = {
         Update: {
           account_type?: string
           active?: boolean
+          brand_id?: string | null
           created_at?: string
           daily_limit?: number
           id?: string
@@ -342,6 +432,13 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "payment_numbers_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "payment_numbers_merchant_id_fkey"
             columns: ["merchant_id"]
             isOneToOne: false
@@ -353,6 +450,7 @@ export type Database = {
       payments: {
         Row: {
           amount: number
+          brand_id: string | null
           cancel_url: string | null
           created_at: string
           currency: string
@@ -376,6 +474,7 @@ export type Database = {
         }
         Insert: {
           amount: number
+          brand_id?: string | null
           cancel_url?: string | null
           created_at?: string
           currency?: string
@@ -399,6 +498,7 @@ export type Database = {
         }
         Update: {
           amount?: number
+          brand_id?: string | null
           cancel_url?: string | null
           created_at?: string
           currency?: string
@@ -421,6 +521,13 @@ export type Database = {
           trx_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "payments_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "payments_merchant_id_fkey"
             columns: ["merchant_id"]

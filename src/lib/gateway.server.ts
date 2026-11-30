@@ -8,10 +8,10 @@ export async function authenticateApiKey(request: Request) {
   const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "").trim();
   if (!token || !/^sk_(live|test)_/.test(token)) return null;
   const hash = await sha256Hex(token);
-  const { data } = await supabaseAdmin.from("api_keys").select("id, merchant_id, mode, revoked").eq("key_hash", hash).maybeSingle();
+  const { data } = await supabaseAdmin.from("api_keys").select("id, merchant_id, mode, revoked, brand_id").eq("key_hash", hash).maybeSingle();
   if (!data || data.revoked) return null;
   await supabaseAdmin.from("api_keys").update({ last_used_at: new Date().toISOString() }).eq("id", data.id);
-  return { merchantId: data.merchant_id, mode: data.mode as Mode };
+  return { merchantId: data.merchant_id, mode: data.mode as Mode, brandId: data.brand_id };
 }
 
 export async function authenticateDevice(request: Request) {
@@ -25,7 +25,7 @@ export async function authenticateDevice(request: Request) {
 }
 
 /** Picks the next number in the pool with remaining daily capacity (auto SIM switching). */
-export async function pickNumber(merchantId: string, provider: string, amount: number) {
+export async function pickNumber(merchantId: string, provider: string, amount: number, brandId: string | null = null) {
   const today = new Date().toISOString().slice(0, 10);
   const { data } = await supabaseAdmin
     .from("payment_numbers")
@@ -35,15 +35,17 @@ export async function pickNumber(merchantId: string, provider: string, amount: n
     .eq("active", true)
     .order("priority", { ascending: true });
   const candidates = (data ?? [])
+    // A brand uses its own numbers first, then the merchant's shared (brand-less) numbers.
+    .filter((n) => n.brand_id === null || n.brand_id === brandId)
     .map((n) => ({ ...n, used: n.usage_date === today ? Number(n.used_today) : 0 }))
     .filter((n) => n.used + amount <= Number(n.daily_limit))
-    .sort((a, b) => a.priority - b.priority || a.used - b.used);
+    .sort((a, b) => Number(b.brand_id !== null) - Number(a.brand_id !== null) || a.priority - b.priority || a.used - b.used);
   return candidates[0] ?? null;
 }
 
-export async function availableProviders(merchantId: string, amount: number) {
+export async function availableProviders(merchantId: string, amount: number, brandId: string | null = null) {
   const out: string[] = [];
-  for (const p of ["bkash", "nagad", "rocket", "upay"]) if (await pickNumber(merchantId, p, amount)) out.push(p);
+  for (const p of ["bkash", "nagad", "rocket", "upay"]) if (await pickNumber(merchantId, p, amount, brandId)) out.push(p);
   return out;
 }
 
@@ -158,6 +160,7 @@ export async function createPayment(
     cancel_url?: string | null | undefined;
     metadata?: Record<string, unknown> | undefined;
     link_id?: string | null | undefined;
+    brand_id?: string | null | undefined;
   },
 ) {
   const { data, error } = await supabaseAdmin
@@ -174,6 +177,7 @@ export async function createPayment(
       cancel_url: input.cancel_url ?? null,
       metadata: (input.metadata ?? {}) as never,
       link_id: input.link_id ?? null,
+      brand_id: input.brand_id ?? null,
     })
     .select("*")
     .single();
@@ -181,7 +185,11 @@ export async function createPayment(
   return data;
 }
 
-export async function checkoutUrl(merchantId: string, paymentId: string, origin: string) {
+export async function checkoutUrl(merchantId: string, paymentId: string, origin: string, brandId: string | null = null) {
+  if (brandId) {
+    const { data: b } = await supabaseAdmin.from("brands").select("slug").eq("id", brandId).single();
+    if (b) return `${origin}/c/${b.slug}/${paymentId}`;
+  }
   const { data } = await supabaseAdmin.from("merchants").select("custom_domain").eq("id", merchantId).single();
   const base = data?.custom_domain ? `https://${data.custom_domain.replace(/^https?:\/\//, "").replace(/\/$/, "")}` : origin;
   return `${base}/pay/${paymentId}`;

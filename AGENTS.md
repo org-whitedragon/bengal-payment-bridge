@@ -34,3 +34,7 @@ use the editor.
 - Public money paths (checkout server fns, `/api/v1/*` routes) use `supabaseAdmin` loaded inside handlers and authenticate via hashed API keys / device secrets; never return merchant_id or internal ids from them.
 - SMS parsing lives in `src/lib/sms-parser.ts` (pure, unit-tested); raw SMS bodies are never stored — only extracted fields.
 - Test-mode payments only match simulated notifications; live payments only match real device notifications.
+- Brands own API keys (`api_keys.brand_id`); payments created with a brand key get `brand_id` and a `/c/<brand-slug>/<payment_id>` checkout URL. Why: one merchant runs many client sites.
+- Number picking prefers the brand's own `payment_numbers`, then the merchant's shared (null `brand_id`) ones. Why: clients can bring their own wallets without losing fallback.
+- Brand custom CSS is injected on checkout with `<` stripped; brand custom JS is stored but never executed. Why: checkout shares an origin with the dashboard session.
+- Dashboard uses the `.dark` navy/green tokens by default (toggle saved in localStorage); checkout uses `--checkout-*` tokens and the Hind Siliguri font.

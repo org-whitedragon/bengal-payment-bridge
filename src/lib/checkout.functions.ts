@@ -24,7 +24,10 @@ export const getCheckout = createServerFn({ method: "GET" })
       .select("business_name, logo_url, primary_color, accent_color")
       .eq("id", p.merchant_id)
       .single();
-    const providers = p.status === "pending" ? await g.availableProviders(p.merchant_id, Number(p.amount)) : [];
+    const providers = p.status === "pending" ? await g.availableProviders(p.merchant_id, Number(p.amount), p.brand_id) : [];
+    const brand = p.brand_id
+      ? (await supabaseAdmin.from("brands").select("name, slug, page_language, support_email, whatsapp_number, custom_css").eq("id", p.brand_id).maybeSingle()).data
+      : null;
     return {
       payment: {
         id: p.id,
@@ -44,6 +47,7 @@ export const getCheckout = createServerFn({ method: "GET" })
         paid_at: p.paid_at,
       },
       merchant: m,
+      brand,
       providers,
       numberType: p.payment_number_id
         ? ((await supabaseAdmin.from("payment_numbers").select("account_type").eq("id", p.payment_number_id).single()).data?.account_type ?? "send_money")
@@ -57,7 +61,7 @@ export const chooseProvider = createServerFn({ method: "POST" })
     const { p, supabaseAdmin } = await loadPayment(data.id);
     if (p.status !== "pending") throw new Error("This payment can no longer be changed");
     const g = await import("./gateway.server");
-    const n = await g.pickNumber(p.merchant_id, data.provider, Number(p.amount));
+    const n = await g.pickNumber(p.merchant_id, data.provider, Number(p.amount), p.brand_id);
     if (!n) throw new Error("This method is temporarily unavailable. Please choose another.");
     await supabaseAdmin
       .from("payments")

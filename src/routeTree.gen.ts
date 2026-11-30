@@ -16,14 +16,18 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as LSlugRouteImport } from './routes/l/$slug'
 import { Route as PayPaymentIdRouteImport } from './routes/pay/$paymentId'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard/index'
+import { Route as AuthenticatedDashboardAndroidAppRouteImport } from './routes/_authenticated/dashboard/android-app'
 import { Route as AuthenticatedDashboardBrandingRouteImport } from './routes/_authenticated/dashboard/branding'
+import { Route as AuthenticatedDashboardBrandsRouteImport } from './routes/_authenticated/dashboard/brands'
 import { Route as AuthenticatedDashboardDevelopersRouteImport } from './routes/_authenticated/dashboard/developers'
+import { Route as AuthenticatedDashboardDevicesRouteImport } from './routes/_authenticated/dashboard/devices'
 import { Route as AuthenticatedDashboardDocsRouteImport } from './routes/_authenticated/dashboard/docs'
 import { Route as AuthenticatedDashboardLedgerRouteImport } from './routes/_authenticated/dashboard/ledger'
 import { Route as AuthenticatedDashboardLinksRouteImport } from './routes/_authenticated/dashboard/links'
 import { Route as AuthenticatedDashboardNumbersRouteImport } from './routes/_authenticated/dashboard/numbers'
 import { Route as AuthenticatedDashboardSimulatorRouteImport } from './routes/_authenticated/dashboard/simulator'
 import { Route as AuthenticatedDashboardTransactionsRouteImport } from './routes/_authenticated/dashboard/transactions'
+import { Route as CBrandPaymentIdRouteImport } from './routes/c/$brand/$paymentId'
 import { Route as ApiV1DeviceSyncSmsRouteImport } from './routes/api/v1/device/sync-sms'
 import { Route as ApiV1PaymentsIndexRouteImport } from './routes/api/v1/payments/index'
 import { Route as ApiV1PaymentsIdRouteImport } from './routes/api/v1/payments/$id'
@@ -63,16 +67,34 @@ const AuthenticatedDashboardIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardAndroidAppRoute =
+  AuthenticatedDashboardAndroidAppRouteImport.update({
+    id: '/android-app',
+    path: '/android-app',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardBrandingRoute =
   AuthenticatedDashboardBrandingRouteImport.update({
     id: '/branding',
     path: '/branding',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardBrandsRoute =
+  AuthenticatedDashboardBrandsRouteImport.update({
+    id: '/brands',
+    path: '/brands',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardDevelopersRoute =
   AuthenticatedDashboardDevelopersRouteImport.update({
     id: '/developers',
     path: '/developers',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardDevicesRoute =
+  AuthenticatedDashboardDevicesRouteImport.update({
+    id: '/devices',
+    path: '/devices',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardDocsRoute =
@@ -111,6 +133,11 @@ const AuthenticatedDashboardTransactionsRoute =
     path: '/transactions',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const CBrandPaymentIdRoute = CBrandPaymentIdRouteImport.update({
+  id: '/c/$brand/$paymentId',
+  path: '/c/$brand/$paymentId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1DeviceSyncSmsRoute = ApiV1DeviceSyncSmsRouteImport.update({
   id: '/api/v1/device/sync-sms',
   path: '/api/v1/device/sync-sms',
@@ -133,14 +160,18 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/l/$slug': typeof LSlugRoute
   '/pay/$paymentId': typeof PayPaymentIdRoute
+  '/dashboard/android-app': typeof AuthenticatedDashboardAndroidAppRoute
   '/dashboard/branding': typeof AuthenticatedDashboardBrandingRoute
+  '/dashboard/brands': typeof AuthenticatedDashboardBrandsRoute
   '/dashboard/developers': typeof AuthenticatedDashboardDevelopersRoute
+  '/dashboard/devices': typeof AuthenticatedDashboardDevicesRoute
   '/dashboard/docs': typeof AuthenticatedDashboardDocsRoute
   '/dashboard/ledger': typeof AuthenticatedDashboardLedgerRoute
   '/dashboard/links': typeof AuthenticatedDashboardLinksRoute
   '/dashboard/numbers': typeof AuthenticatedDashboardNumbersRoute
   '/dashboard/simulator': typeof AuthenticatedDashboardSimulatorRoute
   '/dashboard/transactions': typeof AuthenticatedDashboardTransactionsRoute
+  '/c/$brand/$paymentId': typeof CBrandPaymentIdRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
   '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
@@ -151,14 +182,18 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/l/$slug': typeof LSlugRoute
   '/pay/$paymentId': typeof PayPaymentIdRoute
+  '/dashboard/android-app': typeof AuthenticatedDashboardAndroidAppRoute
   '/dashboard/branding': typeof AuthenticatedDashboardBrandingRoute
+  '/dashboard/brands': typeof AuthenticatedDashboardBrandsRoute
   '/dashboard/developers': typeof AuthenticatedDashboardDevelopersRoute
+  '/dashboard/devices': typeof AuthenticatedDashboardDevicesRoute
   '/dashboard/docs': typeof AuthenticatedDashboardDocsRoute
   '/dashboard/ledger': typeof AuthenticatedDashboardLedgerRoute
   '/dashboard/links': typeof AuthenticatedDashboardLinksRoute
   '/dashboard/numbers': typeof AuthenticatedDashboardNumbersRoute
   '/dashboard/simulator': typeof AuthenticatedDashboardSimulatorRoute
   '/dashboard/transactions': typeof AuthenticatedDashboardTransactionsRoute
+  '/c/$brand/$paymentId': typeof CBrandPaymentIdRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
   '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
@@ -172,14 +207,18 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/l/$slug': typeof LSlugRoute
   '/pay/$paymentId': typeof PayPaymentIdRoute
+  '/_authenticated/dashboard/android-app': typeof AuthenticatedDashboardAndroidAppRoute
   '/_authenticated/dashboard/branding': typeof AuthenticatedDashboardBrandingRoute
+  '/_authenticated/dashboard/brands': typeof AuthenticatedDashboardBrandsRoute
   '/_authenticated/dashboard/developers': typeof AuthenticatedDashboardDevelopersRoute
+  '/_authenticated/dashboard/devices': typeof AuthenticatedDashboardDevicesRoute
   '/_authenticated/dashboard/docs': typeof AuthenticatedDashboardDocsRoute
   '/_authenticated/dashboard/ledger': typeof AuthenticatedDashboardLedgerRoute
   '/_authenticated/dashboard/links': typeof AuthenticatedDashboardLinksRoute
   '/_authenticated/dashboard/numbers': typeof AuthenticatedDashboardNumbersRoute
   '/_authenticated/dashboard/simulator': typeof AuthenticatedDashboardSimulatorRoute
   '/_authenticated/dashboard/transactions': typeof AuthenticatedDashboardTransactionsRoute
+  '/c/$brand/$paymentId': typeof CBrandPaymentIdRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
   '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
@@ -193,14 +232,18 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/l/$slug'
     | '/pay/$paymentId'
+    | '/dashboard/android-app'
     | '/dashboard/branding'
+    | '/dashboard/brands'
     | '/dashboard/developers'
+    | '/dashboard/devices'
     | '/dashboard/docs'
     | '/dashboard/ledger'
     | '/dashboard/links'
     | '/dashboard/numbers'
     | '/dashboard/simulator'
     | '/dashboard/transactions'
+    | '/c/$brand/$paymentId'
     | '/dashboard/'
     | '/api/v1/device/sync-sms'
     | '/api/v1/payments/$id'
@@ -211,14 +254,18 @@ export interface FileRouteTypes {
     | '/auth'
     | '/l/$slug'
     | '/pay/$paymentId'
+    | '/dashboard/android-app'
     | '/dashboard/branding'
+    | '/dashboard/brands'
     | '/dashboard/developers'
+    | '/dashboard/devices'
     | '/dashboard/docs'
     | '/dashboard/ledger'
     | '/dashboard/links'
     | '/dashboard/numbers'
     | '/dashboard/simulator'
     | '/dashboard/transactions'
+    | '/c/$brand/$paymentId'
     | '/dashboard'
     | '/api/v1/device/sync-sms'
     | '/api/v1/payments/$id'
@@ -231,14 +278,18 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/l/$slug'
     | '/pay/$paymentId'
+    | '/_authenticated/dashboard/android-app'
     | '/_authenticated/dashboard/branding'
+    | '/_authenticated/dashboard/brands'
     | '/_authenticated/dashboard/developers'
+    | '/_authenticated/dashboard/devices'
     | '/_authenticated/dashboard/docs'
     | '/_authenticated/dashboard/ledger'
     | '/_authenticated/dashboard/links'
     | '/_authenticated/dashboard/numbers'
     | '/_authenticated/dashboard/simulator'
     | '/_authenticated/dashboard/transactions'
+    | '/c/$brand/$paymentId'
     | '/_authenticated/dashboard/'
     | '/api/v1/device/sync-sms'
     | '/api/v1/payments/$id'
@@ -251,6 +302,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   LSlugRoute: typeof LSlugRoute
   PayPaymentIdRoute: typeof PayPaymentIdRoute
+  CBrandPaymentIdRoute: typeof CBrandPaymentIdRoute
   ApiV1DeviceSyncSmsRoute: typeof ApiV1DeviceSyncSmsRoute
   ApiV1PaymentsIdRoute: typeof ApiV1PaymentsIdRoute
   ApiV1PaymentsIndexRoute: typeof ApiV1PaymentsIndexRoute
@@ -307,6 +359,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardIndexRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/android-app': {
+      id: '/_authenticated/dashboard/android-app'
+      path: '/android-app'
+      fullPath: '/dashboard/android-app'
+      preLoaderRoute: typeof AuthenticatedDashboardAndroidAppRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/branding': {
       id: '/_authenticated/dashboard/branding'
       path: '/branding'
@@ -314,11 +373,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardBrandingRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/brands': {
+      id: '/_authenticated/dashboard/brands'
+      path: '/brands'
+      fullPath: '/dashboard/brands'
+      preLoaderRoute: typeof AuthenticatedDashboardBrandsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/developers': {
       id: '/_authenticated/dashboard/developers'
       path: '/developers'
       fullPath: '/dashboard/developers'
       preLoaderRoute: typeof AuthenticatedDashboardDevelopersRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/devices': {
+      id: '/_authenticated/dashboard/devices'
+      path: '/devices'
+      fullPath: '/dashboard/devices'
+      preLoaderRoute: typeof AuthenticatedDashboardDevicesRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/docs': {
@@ -363,6 +436,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardTransactionsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/c/$brand/$paymentId': {
+      id: '/c/$brand/$paymentId'
+      path: '/c/$brand/$paymentId'
+      fullPath: '/c/$brand/$paymentId'
+      preLoaderRoute: typeof CBrandPaymentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/device/sync-sms': {
       id: '/api/v1/device/sync-sms'
       path: '/api/v1/device/sync-sms'
@@ -388,8 +468,11 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedDashboardRouteChildren {
+  AuthenticatedDashboardAndroidAppRoute: typeof AuthenticatedDashboardAndroidAppRoute
   AuthenticatedDashboardBrandingRoute: typeof AuthenticatedDashboardBrandingRoute
+  AuthenticatedDashboardBrandsRoute: typeof AuthenticatedDashboardBrandsRoute
   AuthenticatedDashboardDevelopersRoute: typeof AuthenticatedDashboardDevelopersRoute
+  AuthenticatedDashboardDevicesRoute: typeof AuthenticatedDashboardDevicesRoute
   AuthenticatedDashboardDocsRoute: typeof AuthenticatedDashboardDocsRoute
   AuthenticatedDashboardLedgerRoute: typeof AuthenticatedDashboardLedgerRoute
   AuthenticatedDashboardLinksRoute: typeof AuthenticatedDashboardLinksRoute
@@ -401,9 +484,13 @@ interface AuthenticatedDashboardRouteChildren {
 
 const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
   {
+    AuthenticatedDashboardAndroidAppRoute:
+      AuthenticatedDashboardAndroidAppRoute,
     AuthenticatedDashboardBrandingRoute: AuthenticatedDashboardBrandingRoute,
+    AuthenticatedDashboardBrandsRoute: AuthenticatedDashboardBrandsRoute,
     AuthenticatedDashboardDevelopersRoute:
       AuthenticatedDashboardDevelopersRoute,
+    AuthenticatedDashboardDevicesRoute: AuthenticatedDashboardDevicesRoute,
     AuthenticatedDashboardDocsRoute: AuthenticatedDashboardDocsRoute,
     AuthenticatedDashboardLedgerRoute: AuthenticatedDashboardLedgerRoute,
     AuthenticatedDashboardLinksRoute: AuthenticatedDashboardLinksRoute,
@@ -436,6 +523,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   LSlugRoute: LSlugRoute,
   PayPaymentIdRoute: PayPaymentIdRoute,
+  CBrandPaymentIdRoute: CBrandPaymentIdRoute,
   ApiV1DeviceSyncSmsRoute: ApiV1DeviceSyncSmsRoute,
   ApiV1PaymentsIdRoute: ApiV1PaymentsIdRoute,
   ApiV1PaymentsIndexRoute: ApiV1PaymentsIndexRoute,
