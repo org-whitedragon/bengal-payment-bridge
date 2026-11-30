@@ -29,6 +29,41 @@ public class Sync {
         return b.contains("otp") || b.contains("verification code") || b.contains("pin ") || b.contains("one time");
     }
 
+    /** Checks the activation key with the server. Stores the result; safe to call off the UI thread only. */
+    public static int pingNow(Context ctx) {
+        SharedPreferences p = prefs(ctx);
+        String key = p.getString("key", "");
+        String base = p.getString("url", DEFAULT_URL);
+        if (key.length() == 0) return 0;
+        int status = -1; String name = "";
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL(base.replaceAll("/+$", "") + "/api/v1/device/ping").openConnection();
+            c.setRequestMethod("POST"); c.setConnectTimeout(15000); c.setReadTimeout(15000); c.setDoOutput(true);
+            c.setRequestProperty("Content-Type", "application/json");
+            c.setRequestProperty("Authorization", "Bearer " + key);
+            OutputStream o = c.getOutputStream(); o.write("{}".getBytes("UTF-8")); o.close();
+            status = c.getResponseCode();
+            if (status == 200) {
+                java.io.InputStream in = c.getInputStream(); java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+                byte[] buf = new byte[1024]; int n; while ((n = in.read(buf)) > 0) b.write(buf, 0, n); in.close();
+                name = new JSONObject(b.toString("UTF-8")).optString("device_name", "");
+            }
+            c.disconnect();
+        } catch (Exception e) { status = -1; }
+        p.edit().putInt("ping_status", status).putLong("ping_at", System.currentTimeMillis())
+            .putString("device_name", status == 200 ? name : p.getString("device_name", "")).apply();
+        return status;
+    }
+
+    public static void addLog(SharedPreferences p, String line) {
+        String old = p.getString("log", "");
+        String all = line + (old.length() > 0 ? "\n" + old : "");
+        String[] parts = all.split("\n");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < Math.min(parts.length, 8); i++) { if (i > 0) sb.append("\n"); sb.append(parts[i]); }
+        p.edit().putString("log", sb.toString()).apply();
+    }
+
     public static void send(final Context ctx, final String sender, final String body, final long ts) {
         final String prov = provider(sender);
         if (prov == null || body == null || body.length() == 0 || looksLikeOtp(body)) return;
@@ -53,8 +88,10 @@ public class Sync {
                 status = c.getResponseCode();
                 c.disconnect();
             } catch (Exception e) { status = -1; }
-            p.edit().putString("last", prov + " → " + (status == 200 ? "sent" : ("error " + status)) + " @ " + new java.util.Date().toString())
-                .putInt("count", p.getInt("count", 0) + (status == 200 ? 1 : 0)).apply();
+            String t = new java.text.SimpleDateFormat("dd MMM, hh:mm a", Locale.US).format(new java.util.Date());
+            p.edit().putInt("count", p.getInt("count", 0) + (status == 200 ? 1 : 0)).apply();
+            if (status == 200) p.edit().putInt("ping_status", 200).putLong("ping_at", System.currentTimeMillis()).apply();
+            addLog(p, (status == 200 ? "✓ " : "✕ ") + prov + " — " + (status == 200 ? "সার্ভারে পাঠানো হয়েছে" : ("পাঠানো যায়নি (" + status + ")")) + " · " + t);
         }}).start();
     }
 }

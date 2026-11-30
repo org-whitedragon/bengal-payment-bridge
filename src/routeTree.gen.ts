@@ -28,6 +28,7 @@ import { Route as AuthenticatedDashboardNumbersRouteImport } from './routes/_aut
 import { Route as AuthenticatedDashboardSimulatorRouteImport } from './routes/_authenticated/dashboard/simulator'
 import { Route as AuthenticatedDashboardTransactionsRouteImport } from './routes/_authenticated/dashboard/transactions'
 import { Route as CBrandPaymentIdRouteImport } from './routes/c/$brand/$paymentId'
+import { Route as ApiV1DevicePingRouteImport } from './routes/api/v1/device/ping'
 import { Route as ApiV1DeviceSyncSmsRouteImport } from './routes/api/v1/device/sync-sms'
 import { Route as ApiV1PaymentsIndexRouteImport } from './routes/api/v1/payments/index'
 import { Route as ApiV1PaymentsIdRouteImport } from './routes/api/v1/payments/$id'
@@ -138,6 +139,11 @@ const CBrandPaymentIdRoute = CBrandPaymentIdRouteImport.update({
   path: '/c/$brand/$paymentId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1DevicePingRoute = ApiV1DevicePingRouteImport.update({
+  id: '/api/v1/device/ping',
+  path: '/api/v1/device/ping',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1DeviceSyncSmsRoute = ApiV1DeviceSyncSmsRouteImport.update({
   id: '/api/v1/device/sync-sms',
   path: '/api/v1/device/sync-sms',
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/transactions': typeof AuthenticatedDashboardTransactionsRoute
   '/c/$brand/$paymentId': typeof CBrandPaymentIdRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/api/v1/device/ping': typeof ApiV1DevicePingRoute
   '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
   '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
   '/api/v1/payments/': typeof ApiV1PaymentsIndexRoute
@@ -195,6 +202,7 @@ export interface FileRoutesByTo {
   '/dashboard/transactions': typeof AuthenticatedDashboardTransactionsRoute
   '/c/$brand/$paymentId': typeof CBrandPaymentIdRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
+  '/api/v1/device/ping': typeof ApiV1DevicePingRoute
   '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
   '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
   '/api/v1/payments': typeof ApiV1PaymentsIndexRoute
@@ -220,6 +228,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/transactions': typeof AuthenticatedDashboardTransactionsRoute
   '/c/$brand/$paymentId': typeof CBrandPaymentIdRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/api/v1/device/ping': typeof ApiV1DevicePingRoute
   '/api/v1/device/sync-sms': typeof ApiV1DeviceSyncSmsRoute
   '/api/v1/payments/$id': typeof ApiV1PaymentsIdRoute
   '/api/v1/payments/': typeof ApiV1PaymentsIndexRoute
@@ -245,6 +254,7 @@ export interface FileRouteTypes {
     | '/dashboard/transactions'
     | '/c/$brand/$paymentId'
     | '/dashboard/'
+    | '/api/v1/device/ping'
     | '/api/v1/device/sync-sms'
     | '/api/v1/payments/$id'
     | '/api/v1/payments/'
@@ -267,6 +277,7 @@ export interface FileRouteTypes {
     | '/dashboard/transactions'
     | '/c/$brand/$paymentId'
     | '/dashboard'
+    | '/api/v1/device/ping'
     | '/api/v1/device/sync-sms'
     | '/api/v1/payments/$id'
     | '/api/v1/payments'
@@ -291,6 +302,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/transactions'
     | '/c/$brand/$paymentId'
     | '/_authenticated/dashboard/'
+    | '/api/v1/device/ping'
     | '/api/v1/device/sync-sms'
     | '/api/v1/payments/$id'
     | '/api/v1/payments/'
@@ -303,6 +315,7 @@ export interface RootRouteChildren {
   LSlugRoute: typeof LSlugRoute
   PayPaymentIdRoute: typeof PayPaymentIdRoute
   CBrandPaymentIdRoute: typeof CBrandPaymentIdRoute
+  ApiV1DevicePingRoute: typeof ApiV1DevicePingRoute
   ApiV1DeviceSyncSmsRoute: typeof ApiV1DeviceSyncSmsRoute
   ApiV1PaymentsIdRoute: typeof ApiV1PaymentsIdRoute
   ApiV1PaymentsIndexRoute: typeof ApiV1PaymentsIndexRoute
@@ -443,6 +456,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CBrandPaymentIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/device/ping': {
+      id: '/api/v1/device/ping'
+      path: '/api/v1/device/ping'
+      fullPath: '/api/v1/device/ping'
+      preLoaderRoute: typeof ApiV1DevicePingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/device/sync-sms': {
       id: '/api/v1/device/sync-sms'
       path: '/api/v1/device/sync-sms'
@@ -524,6 +544,7 @@ const rootRouteChildren: RootRouteChildren = {
   LSlugRoute: LSlugRoute,
   PayPaymentIdRoute: PayPaymentIdRoute,
   CBrandPaymentIdRoute: CBrandPaymentIdRoute,
+  ApiV1DevicePingRoute: ApiV1DevicePingRoute,
   ApiV1DeviceSyncSmsRoute: ApiV1DeviceSyncSmsRoute,
   ApiV1PaymentsIdRoute: ApiV1PaymentsIdRoute,
   ApiV1PaymentsIndexRoute: ApiV1PaymentsIndexRoute,

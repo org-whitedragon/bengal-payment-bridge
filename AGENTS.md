@@ -40,4 +40,4 @@ use the editor.
 - Dashboard uses the `.dark` navy/green tokens by default (toggle saved in localStorage); checkout uses `--checkout-*` tokens and the Hind Siliguri font.
 
 ## Android app
-- Android reader source is in `android/` (plain Java, no Gradle); `android/build.sh` rebuilds `public/downloads/white-dragon-pay.apk`. Why: sandbox has no Gradle/Android Studio. Only the app signing keystore (not in repo) must stay the same for updates.
+- Android reader source is in `android/` (plain Java, no Gradle); `android/build.sh` rebuilds `public/downloads/white-dragon-pay.apk` using aapt2/r8/apksig jars from Google maven. Why: sandbox has no Gradle/Android Studio and the nix android SDK fails to build. The app checks its key via `POST /api/v1/device/ping` and shows live status. Only the app signing keystore (not in repo) must stay the same for updates.

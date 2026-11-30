@@ -14,6 +14,22 @@ public class NotifService extends NotificationListenerService {
         return null;
     }
 
+    private final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable beat = new Runnable() { public void run() {
+        Sync.prefs(NotifService.this).edit().putLong("alive_at", System.currentTimeMillis()).apply();
+        new Thread(new Runnable() { public void run() { Sync.pingNow(NotifService.this); } }).start();
+        h.postDelayed(this, 5 * 60 * 1000);
+    }};
+
+    @Override public void onListenerConnected() {
+        Sync.prefs(this).edit().putBoolean("listener_on", true).apply();
+        h.removeCallbacks(beat); h.post(beat);
+    }
+    @Override public void onListenerDisconnected() {
+        Sync.prefs(this).edit().putBoolean("listener_on", false).apply();
+        h.removeCallbacks(beat);
+    }
+
     @Override public void onNotificationPosted(StatusBarNotification sbn) {
         Bundle e = sbn.getNotification().extras;
         if (e == null) return;
