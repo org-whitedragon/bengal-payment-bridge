@@ -5,6 +5,9 @@ import { Check, CheckCircle2, Copy, Loader2, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { chooseProvider, getCheckout, getPaymentStatus, submitTrx } from "@/lib/checkout.functions";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { verificationWaitRemaining } from "@/lib/checkout-policy";
 
 export const checkoutQuery = (id: string) => ({ queryKey: ["checkout", id], queryFn: () => getCheckout({ data: { id } }) });
 type Data = Awaited<ReturnType<typeof getCheckout>>;
@@ -80,9 +83,18 @@ export function CheckoutView({ paymentId, initial }: { paymentId: string; initia
   const [trx, setTrx] = useState("");
   const [busy, setBusy] = useState(false);
   const [redirectIn, setRedirectIn] = useState(4);
+  const [waitingExpired, setWaitingExpired] = useState(false);
+  const [showRetry, setShowRetry] = useState(false);
   const p = data?.payment;
 
-  const status = useQuery({ queryKey: ["checkout-status", paymentId], queryFn: () => poll({ data: { id: paymentId } }), enabled: p?.status === "verifying" || p?.status === "pending" || p?.status === "expired", refetchInterval: 2500 });
+  const status = useQuery({ queryKey: ["checkout-status", paymentId], queryFn: () => poll({ data: { id: paymentId } }), enabled: p?.status === "verifying" || p?.status === "pending" || p?.status === "expired", refetchInterval: 1000 });
+  useEffect(() => {
+    setWaitingExpired(false);
+    setShowRetry(false);
+    if (p?.status !== "verifying") return;
+    const timer = setTimeout(() => { setWaitingExpired(true); setShowRetry(true); }, verificationWaitRemaining(p.verification_started_at));
+    return () => clearTimeout(timer);
+  }, [p?.status, p?.verification_started_at, p?.trx_id]);
   useEffect(() => { if (status.data?.status && status.data.status !== p?.status) void qc.invalidateQueries({ queryKey: ["checkout", paymentId] }); }, [status.data?.status, p?.status, qc, paymentId]);
   useEffect(() => {
     if (p?.status !== "paid" || !p.success_url) return;
@@ -117,9 +129,14 @@ export function CheckoutView({ paymentId, initial }: { paymentId: string; initia
   const pr = p.provider ?? "bkash";
   const nType = data.numberType ?? "send_money";
   const pName = NAME[lang][pr] ?? pr;
+  const retryTitle = lang === "bn" ? "TrxID পাওয়া যাচ্ছে না" : "TrxID not found yet";
+  const retryBody = lang === "bn" ? "এই TrxID-এর সঙ্গে পরিমাণ মিলে এমন পেমেন্ট নোটিফিকেশন এখনও পাওয়া যায়নি। একটু পরে আবার চেষ্টা করুন অথবা সঠিক TrxID দিন। টাকা আবার পাঠাবেন না।" : "No matching payment notification for this TrxID and amount has arrived yet. Try again shortly or enter the correct TrxID. Do not send money again.";
 
   return (
     <div className="min-h-screen bg-checkout-page font-bangla text-foreground">
+      <Dialog open={showRetry && p.status === "verifying"} onOpenChange={setShowRetry}>
+        <DialogContent><DialogHeader><DialogTitle>{retryTitle}</DialogTitle><DialogDescription>{retryBody}</DialogDescription></DialogHeader><Button onClick={() => setShowRetry(false)}>{lang === "bn" ? "TrxID যাচাই করে আবার দিন" : "Check and retry TrxID"}</Button></DialogContent>
+      </Dialog>
       {css && <style>{css}</style>}
       <div className="mx-auto min-h-screen max-w-md bg-card shadow-sm">
         <header className="flex items-start justify-between gap-3 bg-checkout-head px-5 py-5 text-primary-foreground">
@@ -149,10 +166,10 @@ export function CheckoutView({ paymentId, initial }: { paymentId: string; initia
         )}
         {p.status === "verifying" && (
           <div className="px-6 py-14 text-center">
-            <Loader2 className="mx-auto size-14 animate-spin text-checkout-head" />
-            <h2 className="mt-4 text-xl font-semibold">{t.verifying}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">TrxID <span className="font-mono">{p.trx_id}</span> · {t.verifyingBody}</p>
-            {p.payment_number && <form onSubmit={send} className="mt-6 space-y-3"><input aria-label="সঠিক TrxID" placeholder={t.trxPh} value={trx} maxLength={14} onChange={e => setTrx(e.target.value.toUpperCase())} className="h-12 w-full rounded-md border bg-card px-3 font-mono" /><button disabled={busy || trx.length < 6} className="w-full rounded-md bg-checkout-head px-4 py-3 text-primary-foreground">{lang === "bn" ? "TrxID সংশোধন করুন" : "Correct TrxID"}</button></form>}
+            {waitingExpired ? <XCircle className="mx-auto size-14 text-warning" /> : <Loader2 className="mx-auto size-14 animate-spin text-checkout-head" />}
+            <h2 className="mt-4 text-xl font-semibold">{waitingExpired ? retryTitle : t.verifying}</h2>
+            <p className="mt-2 text-sm text-muted-foreground">TrxID <span className="font-mono">{p.trx_id}</span> · {waitingExpired ? retryBody : t.verifyingBody}</p>
+            {p.payment_number && <form onSubmit={send} className="mt-6 space-y-3"><input aria-label="সঠিক TrxID" placeholder={t.trxPh} value={trx} maxLength={14} onChange={e => setTrx(e.target.value.toUpperCase())} className="h-12 w-full rounded-md border bg-card px-3 font-mono" /><Button disabled={busy || trx.length < 6} className="h-12 w-full bg-checkout-head text-primary-foreground">{busy ? t.submitting : lang === "bn" ? "আবার যাচাই করুন / সঠিক TrxID দিন" : "Retry / correct TrxID"}</Button></form>}
           </div>
         )}
 

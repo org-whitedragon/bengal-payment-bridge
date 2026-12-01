@@ -57,7 +57,8 @@ use the editor.
 
 ## Subscription billing
 - Subscription wallets are separate from merchant payment ledgers; purchase, settlement, receipt replay protection and deposit credit run in transactional SQL functions so concurrent requests cannot duplicate money.
-- Owner deposit payments use the owner's shared number pool and reader, with a wallet_deposits relation identifying the beneficiary; never credit from a redirect or client-supplied success flag.
+- Owner deposits use the service-only owner_gateway_config merchant, never a login-owned merchant pool or reader; wallet_deposits identifies the beneficiary. Why: platform deposits must be isolated even from the owner's merchant dashboard.
+- Checkout stops its waiting animation after 15 seconds but keeps matching/polling until settlement or expiry. Why: delayed notifications are not proof of failed payment.
 - Enforce subscription expiry and resource capacity in database triggers and gateway entry points; use -1 only for explicitly unlimited plan limits, and snapshot limits on purchase so editing a catalogue does not rewrite paid entitlements.
 - Manual review uses authenticated merchant ownership or the isolated owner session, an audit reason and the shared settlement function; preserve settled history and trim only the activity feed to 500 events.
 - Billing screens share query-backed view modules and protected server functions; keep owner billing controls isolated from merchant navigation.

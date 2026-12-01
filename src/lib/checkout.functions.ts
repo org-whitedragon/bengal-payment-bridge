@@ -50,6 +50,7 @@ export const getCheckout = createServerFn({ method: "GET" })
         cancel_url: p.cancel_url,
         expires_at: p.expires_at,
         paid_at: p.paid_at,
+        verification_started_at: p.verification_started_at,
       },
       merchant: deposit.data ? { ...m, business_name: "AUTO PAY" } : m,
       brand,

@@ -1,0 +1,19 @@
+CREATE TABLE public.owner_gateway_config (singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton), merchant_id uuid NOT NULL UNIQUE REFERENCES public.merchants(id));
+GRANT ALL ON public.owner_gateway_config TO service_role;
+ALTER TABLE public.owner_gateway_config ENABLE ROW LEVEL SECURITY;
+WITH m AS (INSERT INTO public.merchants(owner_id,business_name,slug) VALUES(gen_random_uuid(),'AUTO PAY','auto-pay-system-'||substr(gen_random_uuid()::text,1,8)) RETURNING id) INSERT INTO public.owner_gateway_config(singleton,merchant_id) SELECT true,id FROM m;
+CREATE OR REPLACE FUNCTION public.billing_owner_merchant() RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT merchant_id FROM public.owner_gateway_config WHERE singleton $$;
+CREATE OR REPLACE FUNCTION public.subscription_access(_merchant_id uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT _merchant_id=public.billing_owner_merchant() OR EXISTS(SELECT 1 FROM merchants m JOIN user_roles r ON r.user_id=m.owner_id WHERE m.id=_merchant_id AND r.role='owner_admin') OR EXISTS(SELECT 1 FROM merchant_controls WHERE merchant_id=_merchant_id AND free_pass) OR EXISTS(SELECT 1 FROM merchant_subscriptions WHERE merchant_id=_merchant_id AND expires_at>now()) $$;
+ALTER TABLE public.payments ADD COLUMN verification_started_at timestamptz;
+UPDATE public.payments SET verification_started_at=now() WHERE status='verifying';
+UPDATE public.payments p SET merchant_id=public.billing_owner_merchant(),provider=NULL,payment_number_id=NULL,payment_number=NULL,trx_id=NULL,status='pending',verification_started_at=NULL,review_reason='deposit_gateway_reset' WHERE p.status IN('pending','verifying') AND EXISTS(SELECT 1 FROM public.wallet_deposits d WHERE d.payment_id=p.id);
+CREATE FUNCTION public.enforce_payment_number_scope() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN
+IF NEW.payment_number_id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM public.payment_numbers n WHERE n.id=NEW.payment_number_id AND n.merchant_id=NEW.merchant_id AND n.provider=NEW.provider AND n.number=NEW.payment_number AND (n.brand_id IS NULL OR n.brand_id=NEW.brand_id)) THEN RAISE EXCEPTION 'Payment number ownership mismatch'; END IF;
+IF EXISTS(SELECT 1 FROM public.wallet_deposits WHERE payment_id=NEW.id) AND NEW.status<>'paid' AND (NEW.merchant_id<>public.billing_owner_merchant() OR NEW.brand_id IS NOT NULL) THEN RAISE EXCEPTION 'Deposit gateway ownership mismatch'; END IF;
+IF TG_OP='UPDATE' THEN IF NEW.submission_count>OLD.submission_count OR (NEW.status='verifying' AND OLD.status<>'verifying') THEN NEW.verification_started_at:=now(); END IF; END IF;
+RETURN NEW; END $$;
+CREATE TRIGGER payment_number_scope BEFORE INSERT OR UPDATE ON public.payments FOR EACH ROW EXECUTE FUNCTION public.enforce_payment_number_scope();
+CREATE FUNCTION public.enforce_device_transaction_scope() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF NEW.device_id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM public.devices WHERE id=NEW.device_id AND merchant_id=NEW.merchant_id) THEN RAISE EXCEPTION 'Device ownership mismatch'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER device_transaction_scope BEFORE INSERT OR UPDATE ON public.device_transactions FOR EACH ROW EXECUTE FUNCTION public.enforce_device_transaction_scope();
+REVOKE ALL ON FUNCTION public.enforce_payment_number_scope(),public.enforce_device_transaction_scope() FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.enforce_payment_number_scope(),public.enforce_device_transaction_scope() TO service_role;

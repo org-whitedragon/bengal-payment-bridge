@@ -512,6 +512,29 @@ export type Database = {
         }
         Relationships: []
       }
+      owner_gateway_config: {
+        Row: {
+          merchant_id: string
+          singleton: boolean
+        }
+        Insert: {
+          merchant_id: string
+          singleton?: boolean
+        }
+        Update: {
+          merchant_id?: string
+          singleton?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "owner_gateway_config_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: true
+            referencedRelation: "merchants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payment_activity: {
         Row: {
           created_at: string
@@ -726,6 +749,7 @@ export type Database = {
           submission_count: number
           success_url: string | null
           trx_id: string | null
+          verification_started_at: string | null
         }
         Insert: {
           amount: number
@@ -752,6 +776,7 @@ export type Database = {
           submission_count?: number
           success_url?: string | null
           trx_id?: string | null
+          verification_started_at?: string | null
         }
         Update: {
           amount?: number
@@ -778,6 +803,7 @@ export type Database = {
           submission_count?: number
           success_url?: string | null
           trx_id?: string | null
+          verification_started_at?: string | null
         }
         Relationships: [
           {

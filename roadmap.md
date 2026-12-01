@@ -23,3 +23,10 @@
 - [x] Allow owner-configured unlimited brand/device limits; keep budget-based starter defaults.
 
 Verification: 43 unit/regression tests passed; 2 opt-in database integration tests passed. Temporary merchant deposit/manual approval/purchase, auto-credit/replay, expiry/renewal, capacity, free-pass and owner catalogue editing verified; desktop and mobile checked. Actual phone notifications and published-site rollout are not exercised.
+
+# Deposit isolation and checkout feedback
+- [x] Isolate owner deposit numbers/devices from all merchant accounts.
+- [x] Bound TrxID waiting with retry feedback while preserving automatic matching.
+- [x] Verify isolation and checkout flows, run tests and commit.
+
+Verification: 45 regression tests and the opt-in deposit isolation test passed. Owner portal number/device creation, signed-in deposit checkout, 15-second no-match popup, corrected reference completion (~3 seconds), single wallet credit and mobile success verified. Temporary fixtures removed; owner must configure actual deposit numbers/device in the now-empty dedicated gateway. Physical phone delivery and published deployment are not verified.
