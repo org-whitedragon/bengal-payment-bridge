@@ -29,6 +29,27 @@
       "when": 1796080905714,
       "tag": "0003_admin_reporting_and_support",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796083376328,
+      "tag": "0004_subscription_wallet_deposits_review",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796083411188,
+      "tag": "0005_billing_deposit_reads_and_owner_device",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796083521325,
+      "tag": "0006_billing_create_action_wrapper",
+      "breakpoints": true
     }
   ]
 }

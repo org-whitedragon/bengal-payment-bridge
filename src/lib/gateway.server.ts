@@ -22,7 +22,8 @@ export async function authenticateDevice(request: Request) {
   const hash = await sha256Hex(token);
   const { data } = await supabaseAdmin.from("devices").select("id, merchant_id, active").eq("secret_hash", hash).maybeSingle();
   if (!data || !data.active) return null;
-  if (!await gatewayEnabled(data.merchant_id)) return null;
+  const permitted = await supabaseAdmin.rpc("assert_device_enabled", { _device_id: data.id });
+  if (permitted.error || !permitted.data) return null;
   await supabaseAdmin.from("devices").update({ last_seen_at: new Date().toISOString() }).eq("id", data.id);
   return { deviceId: data.id, merchantId: data.merchant_id };
 }
@@ -102,10 +103,17 @@ export function publicPayment(p: Record<string, unknown>) {
 export async function matchAndNotify(paymentId: string) {
   const { data: deviceTrxId, error } = await supabaseAdmin.rpc("try_match_payment", { _payment_id: paymentId });
   if (error || !deviceTrxId) return { matched: false };
+  const webhook = await notifyCompletedPayment(paymentId);
+  return { matched: true, webhook };
+}
+
+export async function notifyCompletedPayment(paymentId: string) {
   const { data: p } = await supabaseAdmin.from("payments").select("*").eq("id", paymentId).single();
-  const { data: d } = await supabaseAdmin.from("device_transactions").select("sender").eq("id", deviceTrxId).single();
-  if (!p) return { matched: true };
-  const webhook = await deliverWebhook(p.merchant_id, p.id, "payment.completed", {
+  if (!p || p.status !== "paid") return { delivered: false };
+  const deposit = await supabaseAdmin.from("wallet_deposits").select("id").eq("payment_id", paymentId).maybeSingle();
+  if (deposit.data) return { delivered: true };
+  const { data: d } = await supabaseAdmin.from("device_transactions").select("sender").eq("matched_payment_id", paymentId).maybeSingle();
+  return deliverWebhook(p.merchant_id, p.id, "payment.completed", {
     payment_id: p.id,
     invoice_id: p.invoice_id,
     status: "COMPLETED",
@@ -118,7 +126,6 @@ export async function matchAndNotify(paymentId: string) {
     paid_at: p.paid_at,
     metadata: p.metadata,
   });
-  return { matched: true, webhook };
 }
 
 export async function ingestTransaction(opts: { merchantId: string; deviceId: string | null; tx: ParsedTransaction; simulated: boolean }) {

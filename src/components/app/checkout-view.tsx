@@ -82,8 +82,8 @@ export function CheckoutView({ paymentId, initial }: { paymentId: string; initia
   const [redirectIn, setRedirectIn] = useState(4);
   const p = data?.payment;
 
-  const status = useQuery({ queryKey: ["checkout-status", paymentId], queryFn: () => poll({ data: { id: paymentId } }), enabled: p?.status === "verifying", refetchInterval: 2500 });
-  useEffect(() => { if (status.data?.status && status.data.status !== "verifying") void qc.invalidateQueries({ queryKey: ["checkout", paymentId] }); }, [status.data?.status, qc, paymentId]);
+  const status = useQuery({ queryKey: ["checkout-status", paymentId], queryFn: () => poll({ data: { id: paymentId } }), enabled: p?.status === "verifying" || p?.status === "pending" || p?.status === "expired", refetchInterval: 2500 });
+  useEffect(() => { if (status.data?.status && status.data.status !== p?.status) void qc.invalidateQueries({ queryKey: ["checkout", paymentId] }); }, [status.data?.status, p?.status, qc, paymentId]);
   useEffect(() => {
     if (p?.status !== "paid" || !p.success_url) return;
     if (redirectIn <= 0) {
@@ -143,8 +143,8 @@ export function CheckoutView({ paymentId, initial }: { paymentId: string; initia
             {p.success_url && <p className="mt-4 text-sm text-muted-foreground">{t.returning(redirectIn)}</p>}
           </div>
         )}
-        {p.status === "expired" && (
-          <div className="px-6 py-14 text-center"><XCircle className="mx-auto size-16 text-destructive" /><h2 className="mt-4 text-xl font-semibold">{t.expired}</h2>
+        {(p.status === "expired" || p.status === "failed") && (
+          <div className="px-6 py-14 text-center"><XCircle className="mx-auto size-16 text-destructive" /><h2 className="mt-4 text-xl font-semibold">{p.status === "failed" ? (lang === "bn" ? "পেমেন্ট প্রত্যাখ্যান করা হয়েছে" : "Payment rejected") : t.expired}</h2>
             {p.cancel_url && <a href={p.cancel_url} className="mt-5 inline-block rounded-full border px-6 py-2 font-semibold">{t.back}</a>}</div>
         )}
         {p.status === "verifying" && (
@@ -152,6 +152,7 @@ export function CheckoutView({ paymentId, initial }: { paymentId: string; initia
             <Loader2 className="mx-auto size-14 animate-spin text-checkout-head" />
             <h2 className="mt-4 text-xl font-semibold">{t.verifying}</h2>
             <p className="mt-2 text-sm text-muted-foreground">TrxID <span className="font-mono">{p.trx_id}</span> · {t.verifyingBody}</p>
+            {p.payment_number && <form onSubmit={send} className="mt-6 space-y-3"><input aria-label="সঠিক TrxID" placeholder={t.trxPh} value={trx} maxLength={14} onChange={e => setTrx(e.target.value.toUpperCase())} className="h-12 w-full rounded-md border bg-card px-3 font-mono" /><button disabled={busy || trx.length < 6} className="w-full rounded-md bg-checkout-head px-4 py-3 text-primary-foreground">{lang === "bn" ? "TrxID সংশোধন করুন" : "Correct TrxID"}</button></form>}
           </div>
         )}
 
@@ -178,7 +179,7 @@ export function CheckoutView({ paymentId, initial }: { paymentId: string; initia
                   <p className="text-lg font-semibold">{NAME.en[pr]} {t.deposit}</p>
                 </div>
                 <form onSubmit={send} className="space-y-4 p-5">
-                  <p className="text-[15px] leading-relaxed">{t.intro(lang === "bn" ? NAME.en[pr]! : pName)}</p>
+                  <p className="text-[15px] leading-relaxed">{t.intro(lang === "bn" ? (NAME.en[pr] ?? pName) : pName)}</p>
                   <div>
                     <p className="text-[15px] font-semibold">Wallet No <span className="text-xs font-normal text-muted-foreground">{t.walletNote(TYPE_WORD[nType] ?? "")}</span> <span className="text-destructive">*</span></p>
                     <p className="mt-2 rounded-md border-l-4 border-bkash bg-checkout-warn-bg px-4 py-3 text-sm text-checkout-warn-fg">{t.typeNote(pName, TYPE_WORD[nType] ?? "", t.how[nType] ?? "")}</p>

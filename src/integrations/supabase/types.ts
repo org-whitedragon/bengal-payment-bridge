@@ -398,14 +398,17 @@ export type Database = {
       }
       merchant_controls: {
         Row: {
+          free_pass: boolean
           merchant_id: string
           suspended: boolean
         }
         Insert: {
+          free_pass?: boolean
           merchant_id: string
           suspended?: boolean
         }
         Update: {
+          free_pass?: boolean
           merchant_id?: string
           suspended?: boolean
         }
@@ -415,6 +418,51 @@ export type Database = {
             columns: ["merchant_id"]
             isOneToOne: true
             referencedRelation: "merchants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      merchant_subscriptions: {
+        Row: {
+          brand_limit: number
+          device_limit: number
+          expires_at: string
+          merchant_id: string
+          plan_id: string | null
+          plan_name: string
+          started_at: string
+        }
+        Insert: {
+          brand_limit: number
+          device_limit: number
+          expires_at: string
+          merchant_id: string
+          plan_id?: string | null
+          plan_name: string
+          started_at?: string
+        }
+        Update: {
+          brand_limit?: number
+          device_limit?: number
+          expires_at?: string
+          merchant_id?: string
+          plan_id?: string | null
+          plan_name?: string
+          started_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "merchant_subscriptions_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: true
+            referencedRelation: "merchants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "merchant_subscriptions_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_plans"
             referencedColumns: ["id"]
           },
         ]
@@ -463,6 +511,51 @@ export type Database = {
           webhook_url?: string | null
         }
         Relationships: []
+      }
+      payment_activity: {
+        Row: {
+          created_at: string
+          detail: string
+          event: string
+          id: string
+          merchant_id: string
+          payment_id: string | null
+          trx_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          detail?: string
+          event: string
+          id?: string
+          merchant_id: string
+          payment_id?: string | null
+          trx_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          detail?: string
+          event?: string
+          id?: string
+          merchant_id?: string
+          payment_id?: string | null
+          trx_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_activity_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: false
+            referencedRelation: "merchants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_activity_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       payment_links: {
         Row: {
@@ -568,6 +661,45 @@ export type Database = {
           },
         ]
       }
+      payment_receipts: {
+        Row: {
+          merchant_id: string
+          mode: string
+          payment_id: string
+          provider: string
+          trx_id: string
+        }
+        Insert: {
+          merchant_id: string
+          mode: string
+          payment_id: string
+          provider: string
+          trx_id: string
+        }
+        Update: {
+          merchant_id?: string
+          mode?: string
+          payment_id?: string
+          provider?: string
+          trx_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_receipts_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: false
+            referencedRelation: "merchants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_receipts_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: true
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payments: {
         Row: {
           amount: number
@@ -589,7 +721,9 @@ export type Database = {
           payment_number: string | null
           payment_number_id: string | null
           provider: string | null
+          review_reason: string | null
           status: string
+          submission_count: number
           success_url: string | null
           trx_id: string | null
         }
@@ -613,7 +747,9 @@ export type Database = {
           payment_number?: string | null
           payment_number_id?: string | null
           provider?: string | null
+          review_reason?: string | null
           status?: string
+          submission_count?: number
           success_url?: string | null
           trx_id?: string | null
         }
@@ -637,7 +773,9 @@ export type Database = {
           payment_number?: string | null
           payment_number_id?: string | null
           provider?: string | null
+          review_reason?: string | null
           status?: string
+          submission_count?: number
           success_url?: string | null
           trx_id?: string | null
         }
@@ -683,6 +821,107 @@ export type Database = {
         }
         Relationships: []
       }
+      subscription_plans: {
+        Row: {
+          active: boolean
+          brand_limit: number
+          created_at: string
+          device_limit: number
+          duration_days: number
+          id: string
+          name: string
+          price: number
+        }
+        Insert: {
+          active?: boolean
+          brand_limit: number
+          created_at?: string
+          device_limit: number
+          duration_days: number
+          id?: string
+          name: string
+          price: number
+        }
+        Update: {
+          active?: boolean
+          brand_limit?: number
+          created_at?: string
+          device_limit?: number
+          duration_days?: number
+          id?: string
+          name?: string
+          price?: number
+        }
+        Relationships: []
+      }
+      subscription_wallet_ledger: {
+        Row: {
+          amount: number
+          created_at: string
+          description: string
+          id: string
+          kind: string
+          merchant_id: string
+          payment_id: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          description: string
+          id?: string
+          kind: string
+          merchant_id: string
+          payment_id?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          description?: string
+          id?: string
+          kind?: string
+          merchant_id?: string
+          payment_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscription_wallet_ledger_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: false
+            referencedRelation: "merchants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscription_wallet_ledger_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: true
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subscription_wallets: {
+        Row: {
+          balance: number
+          merchant_id: string
+        }
+        Insert: {
+          balance?: number
+          merchant_id: string
+        }
+        Update: {
+          balance?: number
+          merchant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscription_wallets_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: true
+            referencedRelation: "merchants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -700,6 +939,45 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      wallet_deposits: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          merchant_id: string
+          payment_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          merchant_id: string
+          payment_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          merchant_id?: string
+          payment_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_deposits_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: false
+            referencedRelation: "merchants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wallet_deposits_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: true
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       webhook_deliveries: {
         Row: {
@@ -777,12 +1055,53 @@ export type Database = {
         Args: { _token_hash: string; _url: string }
         Returns: undefined
       }
+      assert_device_enabled: { Args: { _device_id: string }; Returns: boolean }
       assert_gateway_enabled: {
         Args: { _brand_id?: string; _merchant_id: string }
         Returns: boolean
       }
+      billing_admin_action: {
+        Args: { _action: string; _data: Json; _id: string; _token: string }
+        Returns: string
+      }
+      billing_admin_session: { Args: { _token: string }; Returns: string }
+      billing_create_action: {
+        Args: { _action: string; _data: Json; _token: string }
+        Returns: string
+      }
+      billing_owner_merchant: { Args: never; Returns: string }
+      billing_state: { Args: never; Returns: Json }
       consume_admin_login: { Args: { _key: string }; Returns: boolean }
+      create_wallet_deposit: { Args: { _amount: number }; Returns: string }
       my_merchant_id: { Args: never; Returns: string }
+      my_wallet_deposits: { Args: never; Returns: Json }
+      owner_deposit_device: {
+        Args: { _hash: string; _name: string; _prefix: string; _token: string }
+        Returns: string
+      }
+      purchase_subscription: { Args: { _plan_id: string }; Returns: string }
+      review_gateway_payment: {
+        Args: {
+          _approve: boolean
+          _note: string
+          _payment_id: string
+          _token?: string
+        }
+        Returns: boolean
+      }
+      set_deposit_return: {
+        Args: { _origin: string; _payment_id: string }
+        Returns: undefined
+      }
+      settle_gateway_payment: {
+        Args: { _payment_id: string }
+        Returns: boolean
+      }
+      submit_payment_reference: {
+        Args: { _payment_id: string; _trx: string }
+        Returns: Json
+      }
+      subscription_access: { Args: { _merchant_id: string }; Returns: boolean }
       try_match_payment: { Args: { _payment_id: string }; Returns: string }
     }
     Enums: {

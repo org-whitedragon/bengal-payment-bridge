@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input";
 import { CopyButton, useMerchant } from "@/components/app/shared";
 import { randomToken, sha256Hex } from "@/lib/crypto";
+import { useCapacity } from "@/components/app/billing-view";
 
 export const Route = createFileRoute("/_authenticated/dashboard/devices")({ head: () => ({ meta: [{"title": "ডিভাইস — AUTO PAY"}, {"name": "description", "content": "পেমেন্ট নোটিফিকেশন পড়ার ডিভাইস পরিচালনা করুন।"}, {"property": "og:title", "content": "ডিভাইস — AUTO PAY"}, {"property": "og:description", "content": "পেমেন্ট নোটিফিকেশন পড়ার ডিভাইস পরিচালনা করুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: Devices });
 
@@ -19,6 +20,7 @@ function fmt(s: string) {
 }
 
 function Devices() {
+  const canAdd = useCapacity("devices");
   const qc = useQueryClient();
   const { data: m } = useMerchant();
   const [open, setOpen] = useState(false);
@@ -48,7 +50,7 @@ function Devices() {
     <>
       <div className="mb-6 flex items-center justify-between gap-4">
         <h1 className="text-5xl font-bold tracking-tight">Devices</h1>
-        <Button variant="outline" className="border-chart-1 text-chart-1" onClick={() => setOpen(true)}><Plus className="size-4" />Add new</Button>
+        <Button disabled={!canAdd} variant="outline" className="border-chart-1 text-chart-1" onClick={() => setOpen(true)}><Plus className="size-4" />Add new</Button>
       </div>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {(devices.data ?? []).map((d) => {

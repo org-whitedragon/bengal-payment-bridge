@@ -1,0 +1,2 @@
+CREATE FUNCTION public.billing_create_action(_token text,_action text,_data jsonb) RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF _action NOT IN('plan','number') THEN RAISE EXCEPTION 'Unsupported create action'; END IF; RETURN public.billing_admin_action(_token,_action,NULL,_data); END $$;
+REVOKE ALL ON FUNCTION public.billing_create_action(text,text,jsonb) FROM PUBLIC,anon,authenticated; GRANT EXECUTE ON FUNCTION public.billing_create_action(text,text,jsonb) TO service_role;

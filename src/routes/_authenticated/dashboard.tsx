@@ -9,6 +9,7 @@ import { Logo } from "@/components/app/logo";
 import { SupportLink } from "@/components/app/support-link";
 import { useMerchant } from "@/components/app/shared";
 import { cn } from "@/lib/utils";
+import { BillingNotice } from "@/components/app/billing-view";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { title: "Dashboard — AUTO PAY" }, { name: "description", content: "Merchant dashboard" }, { property: "og:title", content: "Dashboard — AUTO PAY" }, { property: "og:description", content: "Merchant dashboard" }] }),
@@ -18,6 +19,9 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 type Item = { to: string; label: string; icon: typeof LayoutDashboard; exact?: boolean };
 const main: Item[] = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
+  { to: "/dashboard/add-funds", label: "ডিপোজিট", icon: Wallet },
+  { to: "/dashboard/plans", label: "প্ল্যান", icon: Store },
+  { to: "/dashboard/my-plan", label: "আমার প্ল্যান", icon: Receipt },
   { to: "/dashboard/links", label: "Payment Link", icon: Link2 },
   { to: "/dashboard/transactions", label: "Transactions", icon: Receipt },
   { to: "/dashboard/ledger", label: "Balance Ledger", icon: Wallet },
@@ -116,7 +120,7 @@ function Layout() {
             </div>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-7xl flex-1 p-4 md:p-6"><Outlet /></main>
+        <main className="mx-auto w-full max-w-7xl flex-1 p-4 md:p-6"><BillingNotice /><Outlet /></main>
       </div>
     </div>
   );

@@ -13,3 +13,11 @@
 - [x] Replace site display names and integration-guide branding with AUTO PAY without changing service URLs or merchant-owned brand data.
 - [x] Generate a matching logo and browser favicon.
 - [x] Verify the refreshed branding on desktop, mobile, owner login and the signed-in merchant dashboard; all 34 regression tests passed.
+
+# Plans, wallet deposits and payment review
+- [ ] Add transactional subscription wallets, plans, expiry/limits, free passes and enforcement.
+- [ ] Add AUTO PAY deposit checkout, owner number/device settings, automatic and manual wallet credit.
+- [ ] Build merchant Plans/My Plan/Add Funds and owner plan/deposit/access controls.
+- [ ] Add secure manual payment review and a retained 500-event log.
+- [ ] Verify authenticated flows, financial/replay rules and responsive views; commit changes.
+- [ ] Allow owner-configured unlimited brand/device limits; keep budget-based starter defaults.

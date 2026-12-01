@@ -28,6 +28,11 @@ import { cn } from "@/lib/utils";
 const nav = [
   { to: "/owner-console-7e29", label: "সারসংক্ষেপ", icon: LayoutDashboard },
   { to: "/owner-console-7e29/users", label: "ব্যবহারকারী", icon: Users },
+  { to: "/owner-console-7e29/access", label: "প্ল্যান ও ব্যালেন্স", icon: ShieldCheck },
+  { to: "/owner-console-7e29/plans", label: "প্ল্যান পরিচালনা", icon: Store },
+  { to: "/owner-console-7e29/deposits", label: "ডিপোজিট অনুমোদন", icon: Receipt },
+  { to: "/owner-console-7e29/gateway", label: "নিজস্ব গেটওয়ে", icon: Landmark },
+  { to: "/owner-console-7e29/recent", label: "পেমেন্ট ও লগ", icon: History },
   { to: "/owner-console-7e29/brands", label: "সব ব্র্যান্ড", icon: Store },
   { to: "/owner-console-7e29/transactions", label: "ট্রানজ্যাকশন", icon: Receipt },
   { to: "/owner-console-7e29/devices", label: "ডিভাইস", icon: Smartphone },
@@ -82,6 +87,7 @@ export function AdminPortal({ authenticated }: { authenticated: boolean }) {
           onClick={async () => {
             await queryClient.cancelQueries({ queryKey: ["owner-admin"] });
             queryClient.removeQueries({ queryKey: ["owner-admin"] });
+            queryClient.removeQueries({ queryKey: ["owner-billing"] });
             await adminLogout();
             await router.navigate({ to: "/owner-console-7e29", replace: true });
             await router.invalidate();

@@ -19,6 +19,7 @@ import { brandSlugFromDomain } from "@/lib/brand-slug";
 import { generateApiKey } from "@/lib/api-key";
 import { GatewayDetails } from "@/components/app/gateway-details";
 import { GATEWAY_ORIGIN } from "@/lib/gateway-integration";
+import { useCapacity } from "@/components/app/billing-view";
 
 export const Route = createFileRoute("/_authenticated/dashboard/brands")({ component: Brands, head: () => ({ meta: [
   { title: "ব্র্যান্ড ও গেটওয়ে সংযোগ — AUTO PAY" },
@@ -58,6 +59,7 @@ function Pick({ value, onChange, options }: { value: string; onChange: (v: strin
 }
 
 function Brands() {
+  const canAdd = useCapacity("brands");
   const qc = useQueryClient();
   const { data: m } = useMerchant();
   const [open, setOpen] = useState(false);
@@ -118,7 +120,7 @@ function Brands() {
     <>
       <div className="mb-6 flex items-center justify-between gap-4">
         <h1 className="text-5xl font-bold tracking-tight">Brands</h1>
-        <Button variant="outline" className="border-chart-1 text-chart-1" onClick={() => { setEditing(null); setForm(empty); setOpen(true); }}><Plus className="size-4" />Add new</Button>
+        <Button disabled={!canAdd} variant="outline" className="border-chart-1 text-chart-1" onClick={() => { setEditing(null); setForm(empty); setOpen(true); }}><Plus className="size-4" />Add new</Button>
       </div>
 
       <GatewayDetails />

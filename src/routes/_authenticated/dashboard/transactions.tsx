@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { bdt, PageHeader, ProviderBadge, StatusBadge, when } from "@/components/app/shared";
+import { PaymentReview } from "@/components/app/payment-review";
 
 export const Route = createFileRoute("/_authenticated/dashboard/transactions")({ head: () => ({ meta: [{"title": "লেনদেন — AUTO PAY"}, {"name": "description", "content": "পেমেন্টের অবস্থা ও লেনদেনের ইতিহাস দেখুন।"}, {"property": "og:title", "content": "লেনদেন — AUTO PAY"}, {"property": "og:description", "content": "পেমেন্টের অবস্থা ও লেনদেনের ইতিহাস দেখুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: Tx });
 
@@ -19,7 +20,8 @@ function Tx() {
     queryKey: ["payments", status, mode],
     queryFn: async () => {
       let r = supabase.from("payments").select("*").order("created_at", { ascending: false }).limit(300);
-      if (status !== "all") r = r.eq("status", status);
+      if (status === "review") r = r.not("review_reason", "is", null).in("status", ["pending", "verifying", "expired"]);
+      else if (status !== "all") r = r.eq("status", status);
       if (mode !== "all") r = r.eq("mode", mode);
       const { data, error } = await r;
       if (error) throw error;
@@ -47,12 +49,12 @@ function Tx() {
         <TabsContent value="payments" className="mt-4 space-y-3">
           <div className="flex flex-wrap gap-2">
             <Input placeholder="Search TrxID, invoice, phone…" value={q} onChange={(e) => setQ(e.target.value)} className="max-w-xs" />
-            <Select value={status} onValueChange={setStatus}><SelectTrigger className="w-40"><SelectValue /></SelectTrigger><SelectContent>{["all", "pending", "verifying", "paid", "expired"].map((s) => <SelectItem key={s} value={s}>{s === "all" ? "All statuses" : s}</SelectItem>)}</SelectContent></Select>
+            <Select value={status} onValueChange={setStatus}><SelectTrigger className="w-40"><SelectValue /></SelectTrigger><SelectContent>{["all", "review", "pending", "verifying", "paid", "expired", "failed"].map((s) => <SelectItem key={s} value={s}>{s === "all" ? "All statuses" : s === "review" ? "রিভিউ প্রয়োজন" : s}</SelectItem>)}</SelectContent></Select>
             <Select value={mode} onValueChange={setMode}><SelectTrigger className="w-32"><SelectValue /></SelectTrigger><SelectContent>{["all", "live", "test"].map((s) => <SelectItem key={s} value={s}>{s === "all" ? "All modes" : s}</SelectItem>)}</SelectContent></Select>
           </div>
           <div className="rounded-xl border bg-card">
             <Table>
-              <TableHeader><TableRow><TableHead>Created</TableHead><TableHead>Invoice</TableHead><TableHead>Method</TableHead><TableHead>Number</TableHead><TableHead>TrxID</TableHead><TableHead className="text-right">Amount</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
+              <TableHeader><TableRow><TableHead>Created</TableHead><TableHead>Invoice</TableHead><TableHead>Method</TableHead><TableHead>Number</TableHead><TableHead>TrxID</TableHead><TableHead className="text-right">Amount</TableHead><TableHead>Status</TableHead><TableHead>রিভিউ</TableHead></TableRow></TableHeader>
               <TableBody>
                 {rows.map((p) => (
                   <TableRow key={p.id}>
@@ -63,9 +65,10 @@ function Tx() {
                     <TableCell className="font-mono text-xs">{p.trx_id ?? "—"}</TableCell>
                     <TableCell className="text-right font-mono">{bdt(p.amount)}</TableCell>
                     <TableCell><StatusBadge status={p.status} /></TableCell>
+                    <TableCell><p className="mb-2 text-xs text-warning">{p.review_reason}{p.submission_count > 0 && ` · ${p.submission_count} বার`}</p>{["pending", "verifying", "expired"].includes(p.status) && <PaymentReview id={p.id} amount={p.amount} />}</TableCell>
                   </TableRow>
                 ))}
-                {!rows.length && <TableRow><TableCell colSpan={7} className="py-8 text-center text-muted-foreground">No payments found</TableCell></TableRow>}
+                {!rows.length && <TableRow><TableCell colSpan={8} className="py-8 text-center text-muted-foreground">No payments found</TableCell></TableRow>}
               </TableBody>
             </Table>
           </div>

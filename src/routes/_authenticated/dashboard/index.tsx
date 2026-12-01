@@ -8,6 +8,8 @@ import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { bdt, ProviderBadge, StatusBadge, when } from "@/components/app/shared";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { PaymentReview } from "@/components/app/payment-review";
 
 export const Route = createFileRoute("/_authenticated/dashboard/")({ head: () => ({ meta: [{"title": "লেনদেনের সারাংশ — AUTO PAY"}, {"name": "description", "content": "ব্র্যান্ড, পেমেন্ট ও লেনদেনের সারাংশ দেখুন।"}, {"property": "og:title", "content": "লেনদেনের সারাংশ — AUTO PAY"}, {"property": "og:description", "content": "ব্র্যান্ড, পেমেন্ট ও লেনদেনের সারাংশ দেখুন।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }), component: Overview });
 
@@ -79,6 +81,8 @@ function Overview() {
         <Stat icon={History} tone="bg-success" title="Awaiting Processing" value={String(pending.length)} sub="Awaiting Processing" today={String(pendingToday.length)} todayTone="bg-destructive/15 text-destructive" />
         <Stat icon={Store} tone="bg-success" title="Brands" value={String(brands.data ?? 0)} sub="Registered brands" />
       </div>
+
+      {data.some(p => p.review_reason && ["pending", "verifying", "expired"].includes(p.status)) && <section className="border-y py-5"><div className="mb-4 flex items-center justify-between"><h2 className="text-lg font-semibold text-warning">রিভিউ প্রয়োজন</h2><Button asChild variant="outline" size="sm"><Link to="/dashboard/transactions">সব দেখুন</Link></Button></div>{data.filter(p => p.review_reason && ["pending", "verifying", "expired"].includes(p.status)).slice(0, 5).map(p => <div key={p.id} className="flex flex-wrap items-center justify-between gap-3 border-b py-3"><div><p className="text-sm">{p.invoice_id ?? p.id.slice(0, 8)} · {bdt(p.amount)}</p><p className="mt-1 text-xs text-muted-foreground">{p.trx_id ?? "TrxID নেই"} · {p.review_reason} · {p.submission_count} বার</p></div><PaymentReview id={p.id} amount={p.amount} /></div>)}</section>}
 
       <Card className="border-border/60 p-5">
         <div className="mb-4 flex items-center justify-between gap-3">

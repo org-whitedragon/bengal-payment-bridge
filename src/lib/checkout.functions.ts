@@ -23,6 +23,7 @@ export const getCheckout = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const { p, supabaseAdmin } = await loadPayment(data.id);
     const g = await import("./gateway.server");
+    const deposit = await supabaseAdmin.from("wallet_deposits").select("id").eq("payment_id", p.id).maybeSingle();
     const { data: m } = await supabaseAdmin
       .from("merchants")
       .select("business_name, logo_url, primary_color, accent_color")
@@ -50,7 +51,7 @@ export const getCheckout = createServerFn({ method: "GET" })
         expires_at: p.expires_at,
         paid_at: p.paid_at,
       },
-      merchant: m,
+      merchant: deposit.data ? { ...m, business_name: "AUTO PAY" } : m,
       brand,
       providers,
       numberType: p.payment_number_id
@@ -76,24 +77,14 @@ export const chooseProvider = createServerFn({ method: "POST" })
 
 export const submitTrx = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) =>
-    z.object({ id: z.string().uuid(), trx_id: z.string().trim().regex(/^[A-Za-z0-9]{6,14}$/, "Invalid Transaction ID") }).parse(d),
+    z.object({ id: z.string().uuid(), trx_id: z.string().trim().max(100) }).parse(d),
   )
   .handler(async ({ data }) => {
     const { p, supabaseAdmin } = await loadPayment(data.id);
-    if (!p.provider) throw new Error("Choose a payment method first");
-    if (p.status !== "pending" && p.status !== "verifying") throw new Error(`Payment is ${p.status}`);
-    const trx = data.trx_id.toUpperCase();
-    const { data: used } = await supabaseAdmin
-      .from("payments")
-      .select("id")
-      .eq("merchant_id", p.merchant_id)
-      .eq("provider", p.provider)
-      .ilike("trx_id", trx)
-      .neq("id", p.id)
-      .in("status", ["paid", "verifying"])
-      .limit(1);
-    if (used && used.length) throw new Error("This Transaction ID has already been used");
-    await supabaseAdmin.from("payments").update({ trx_id: trx, status: "verifying" }).eq("id", p.id);
+    const result = await supabaseAdmin.rpc("submit_payment_reference", { _payment_id: p.id, _trx: data.trx_id });
+    if (result.error) throw new Error(result.error.message);
+    const submitted = z.object({ ok: z.boolean(), error: z.string().optional() }).parse(result.data);
+    if (!submitted.ok) throw new Error(submitted.error ?? "জমা দেওয়া যায়নি");
     const g = await import("./gateway.server");
     const r = await g.matchAndNotify(p.id);
     return { status: r.matched ? "paid" : "verifying" };

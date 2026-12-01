@@ -54,3 +54,10 @@ use the editor.
 ## Brand presentation
 - Render the shared logo component with the generated transparent logo asset; derive the browser favicon from the same asset so navigation and browser identity stay consistent.
 - Preserve existing service URLs and Android package/download paths during display-name rebranding so installed readers and client integrations keep working.
+
+## Subscription billing
+- Subscription wallets are separate from merchant payment ledgers; purchase, settlement, receipt replay protection and deposit credit run in transactional SQL functions so concurrent requests cannot duplicate money.
+- Owner deposit payments use the owner's shared number pool and reader, with a wallet_deposits relation identifying the beneficiary; never credit from a redirect or client-supplied success flag.
+- Enforce subscription expiry and resource capacity in database triggers and gateway entry points; use -1 only for explicitly unlimited plan limits, and snapshot limits on purchase so editing a catalogue does not rewrite paid entitlements.
+- Manual review uses authenticated merchant ownership or the isolated owner session, an audit reason and the shared settlement function; preserve settled history and trim only the activity feed to 500 events.
+- Billing screens share query-backed view modules and protected server functions; keep owner billing controls isolated from merchant navigation.
