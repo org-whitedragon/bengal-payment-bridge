@@ -11,8 +11,8 @@ async function loadPayment(id: string) {
     const { gatewayEnabled } = await import("./gateway.server");
     if (!await gatewayEnabled(p.merchant_id, p.brand_id)) throw new Error("এই গেটওয়ে সাময়িকভাবে বন্ধ আছে। সহায়তার জন্য মার্চেন্টের সঙ্গে যোগাযোগ করুন।");
   }
-  if ((p.status === "pending") && new Date(p.expires_at).getTime() < Date.now()) {
-    await supabaseAdmin.from("payments").update({ status: "expired" }).eq("id", id).eq("status", "pending");
+  if ((p.status === "pending" || p.status === "verifying") && new Date(p.expires_at).getTime() < Date.now()) {
+    await supabaseAdmin.from("payments").update({ status: "expired" }).eq("id", id).in("status", ["pending", "verifying"]);
     p.status = "expired";
   }
   return { p, supabaseAdmin };

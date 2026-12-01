@@ -54,7 +54,8 @@ export const getOwnerBilling = createServerFn({ method: "GET" }).handler(async (
     db.from("payments").select("id,merchant_id,invoice_id,amount,status,trx_id,provider,review_reason,submission_count,created_at").order("created_at", { ascending: false }).limit(500),
   ]);
   for (const r of [plans, merchants, wallets, subscriptions, controls, deposits, numbers, devices, logs, payments]) if (r.error) throw new Error(r.error.message);
-  return { plans: plans.data ?? [], merchants: (merchants.data ?? []).map(m => ({ ...m, balance: wallets.data?.find(w => w.merchant_id === m.id)?.balance ?? 0, subscription: subscriptions.data?.find(s => s.merchant_id === m.id) ?? null, free_pass: controls.data?.find(c => c.merchant_id === m.id)?.free_pass ?? false })), deposits: deposits.data ?? [], numbers: numbers.data ?? [], devices: devices.data ?? [], logs: logs.data ?? [], payments: payments.data ?? [] };
+  const beneficiary = new Map((deposits.data ?? []).map(d => [d.payment_id, d.merchant_id]));
+  return { plans: plans.data ?? [], merchants: (merchants.data ?? []).map(m => ({ ...m, balance: wallets.data?.find(w => w.merchant_id === m.id)?.balance ?? 0, subscription: subscriptions.data?.find(s => s.merchant_id === m.id) ?? null, free_pass: controls.data?.find(c => c.merchant_id === m.id)?.free_pass ?? false })), deposits: deposits.data ?? [], numbers: numbers.data ?? [], devices: devices.data ?? [], logs: (logs.data ?? []).map(l => ({ ...l, merchant_id: l.payment_id ? beneficiary.get(l.payment_id) ?? l.merchant_id : l.merchant_id })), payments: (payments.data ?? []).map(p => ({ ...p, merchant_id: beneficiary.get(p.id) ?? p.merchant_id })) };
 });
 const ownerActionSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("plan"), id: z.string().uuid().nullable(), payload: planSchema }),

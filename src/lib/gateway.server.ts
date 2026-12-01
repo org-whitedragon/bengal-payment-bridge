@@ -92,6 +92,7 @@ export async function deliverWebhook(merchantId: string, paymentId: string | nul
     signature: `sha256=${signature}`,
     payload: payload as never,
   });
+  if (paymentId && !success) await supabaseAdmin.from("payment_activity").insert({ merchant_id: merchantId, payment_id: paymentId, event: "webhook_error", detail: status === null ? "Webhook connection failed" : `Webhook HTTP ${status}` });
   return { delivered: success, status_code: status };
 }
 
@@ -145,7 +146,10 @@ export async function ingestTransaction(opts: { merchantId: string; deviceId: st
     .select("id")
     .single();
   if (error) {
-    if (error.code === "23505") return { status: "duplicate" as const };
+    if (error.code === "23505") {
+      await supabaseAdmin.from("payment_activity").insert({ merchant_id: opts.merchantId, event: "duplicate_notification", trx_id: tx.trx_id });
+      return { status: "duplicate" as const };
+    }
     throw new Error(error.message);
   }
   // A customer may have submitted this TrxID before the SMS arrived.

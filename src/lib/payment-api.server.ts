@@ -69,7 +69,11 @@ export async function handleCreatePayment(request: Request) {
   const raw = await readBody(request);
   if (!raw) return json({ status: false, error: "invalid_payload", message: "Body must be JSON or form data" }, 422);
   const parsed = schema.safeParse(normalizeCreateBody(raw));
-  if (!parsed.success) return json({ status: false, error: "invalid_payload", message: "amount is required", issues: parsed.error.issues }, 422);
+  if (!parsed.success) {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    await supabaseAdmin.from("payment_activity").insert({ merchant_id: auth.merchantId, event: "creation_error", detail: "Invalid payment request fields" });
+    return json({ status: false, error: "invalid_payload", message: "amount is required", issues: parsed.error.issues }, 422);
+  }
   if (auth.brandId) {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: brand } = await supabaseAdmin.from("brands").select("active").eq("id", auth.brandId).single();
@@ -80,6 +84,8 @@ export async function handleCreatePayment(request: Request) {
     const url = await checkoutUrl(auth.merchantId, payment.id, new URL(request.url).origin, auth.brandId);
     return json({ status: true, message: "Payment Url", payment_id: payment.id, checkout_url: url, payment_url: url, payment_status: payment.status, amount: Number(payment.amount), mode: payment.mode, expires_at: payment.expires_at }, 201);
   } catch {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    await supabaseAdmin.from("payment_activity").insert({ merchant_id: auth.merchantId, event: "creation_error", detail: "Payment creation failed" });
     return json({ status: false, error: "payment_creation_failed", message: "Payment could not be created" }, 500);
   }
 }
